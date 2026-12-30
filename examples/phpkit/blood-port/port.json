@@ -1,0 +1,104 @@
+{
+  "unit": "src/textkit.php",
+  "language": "php",
+  "package": "phpkit_port",
+  "functions": [
+    {
+      "name": "twice",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "count_words",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    },
+    {
+      "name": "parse_positive",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    }
+  ],
+  "unit_sha256": "e33571f01037ad9af38685fe5716276ec4830786582dae81ec1884994b34da04",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 147,
+    "at": 1798668722,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 147,
+    "sha256": "d2c4a7ba0454627fd312637f625138bbc468983a438280713384bb34c0eff81d"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}

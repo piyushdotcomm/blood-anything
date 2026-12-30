@@ -1,0 +1,110 @@
+{
+  "unit": "src/textkit.go",
+  "language": "go",
+  "package": "gokit_port",
+  "functions": [
+    {
+      "name": "Twice",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "Clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "Slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "CountWords",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    },
+    {
+      "name": "DoubleAll",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "vec",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    }
+  ],
+  "unit_sha256": "03b6b666f03431808a874b240e668de9ccc7f51f63182600ec91911ae75a4a49",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 130,
+    "at": 1798668702,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 130,
+    "sha256": "c672d0c203bacd2ffa086e8b88edd85cb1777f9561ad8f4c195cb8f377092990"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}

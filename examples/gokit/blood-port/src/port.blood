@@ -1,0 +1,29 @@
+namespace gokit_port
+
+// Port of src/textkit.go. This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+pub fn Twice(n: f64) -> f64 {
+    n * 2.0
+}
+
+pub fn Clamp(n: f64, lo: f64, hi: f64) -> f64 {
+    if n < lo { lo } else if n > hi { hi } else { n }
+}
+
+pub fn Slugify(text: str) -> str {
+    let lower: str = std.text.lower(text.trim())
+    let parts: Vec<str> = lower.split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    std.text.join(kept, "-")
+}
+
+pub fn CountWords(text: str) -> i64 {
+    let parts: Vec<str> = text.trim().split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    kept.len().to_i64()
+}
+
+pub fn DoubleAll(xs: Vec<f64>) -> Vec<f64> {
+    xs.map { x => x * 2.0 }
+}

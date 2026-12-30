@@ -1,0 +1,39 @@
+namespace rubykit_port
+
+// Port of src/textkit.rb. This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+pub struct PortFault { message: str }
+
+pub fn twice(n: f64) -> f64 {
+    n * 2.0
+}
+
+pub fn clamp(n: f64, lo: f64, hi: f64) -> f64 {
+    if n < lo { lo } else if n > hi { hi } else { n }
+}
+
+pub fn slugify(text: str) -> str {
+    let lower: str = std.text.lower(text.trim())
+    let parts: Vec<str> = lower.split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    std.text.join(kept, "-")
+}
+
+pub fn count_words(text: str) -> i64 {
+    let parts: Vec<str> = text.trim().split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    kept.len().to_i64()
+}
+
+pub fn double_all(xs: Vec<f64>) -> Vec<f64> {
+    xs.map { x => x * 2.0 }
+}
+
+pub fn parse_positive(text: str) -> f64 fails { PortFault } {
+    let trimmed: str = text.trim()
+    if trimmed.len() == 0u64 { fail PortFault { message: "empty input" } }
+    let value: f64 = std.num.parse_f64(trimmed) ?? -1.0
+    if value <= 0.0 { fail PortFault { message: "not a positive number" } }
+    value
+}

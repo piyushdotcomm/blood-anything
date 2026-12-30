@@ -1,0 +1,124 @@
+{
+  "unit": "src/TextKit.cs",
+  "language": "csharp",
+  "package": "csharpkit_port",
+  "functions": [
+    {
+      "name": "Twice",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "Clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "Slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "CountWords",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    },
+    {
+      "name": "DoubleAll",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "vec",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    },
+    {
+      "name": "ParsePositive",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    }
+  ],
+  "unit_sha256": "40c5e5999070d7b54901ffcdb9e81a94a9d6713fc1621cf0d221722916cdcf5c",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 153,
+    "at": 1798668696,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 153,
+    "sha256": "f51d71583d6451dc212952bd62192f7577d8e31d4dac3fa1d31b29f99d9d6c30"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}
