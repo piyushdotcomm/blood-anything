@@ -9,9 +9,9 @@ use anyhow::{Context, Result, anyhow, bail};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::record::{self, Case, Outcome};
-use crate::runner::Runner;
-use crate::types::{Field, SourceLang, Ty, Variant, lit_str};
+use crate::toolchain::runner::Runner;
+use crate::unit::record::{self, Case, Outcome};
+use crate::unit::types::{Field, SourceLang, Ty, Variant, lit_str};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Param {
@@ -56,10 +56,10 @@ pub struct PortManifest {
     pub verified: Option<Verified>,
     /// Seal over the recorded lines of `cases.jsonl` (set by `record`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub recorded: Option<crate::checks::RecordingSeal>,
+    pub recorded: Option<crate::unit::checks::RecordingSeal>,
     /// Port test/assert counts after the last passing `gate`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub baseline: Option<crate::checks::Baseline>,
+    pub baseline: Option<crate::unit::checks::Baseline>,
 }
 
 pub const STUB_MARKER: &str = "TODO(bridge)";
@@ -709,8 +709,8 @@ pub fn evaluate_replay(runner: &Runner, root: &Path, project: &Path) -> Result<R
     if expected_cases(&cases) == 0 {
         bail!("no recorded cases to replay");
     }
-    if let crate::checks::RecordingState::Tampered(why) =
-        crate::checks::verify_recording(project, &manifest)
+    if let crate::unit::checks::RecordingState::Tampered(why) =
+        crate::unit::checks::verify_recording(project, &manifest)
     {
         report.fatal = Some(format!(
             "recording check failed: {why}\nre-run `blood-anything record {}` to refresh the recording",
@@ -1248,7 +1248,7 @@ pub fn run_fresh(
             .filter(|c| c.func == function.name && !matches!(c.outcome, Outcome::Skipped { .. }))
             .map(|c| c.args.clone())
             .collect();
-        let inputs = crate::fresh::fresh_inputs(function, &recorded_args, seed, per_fn);
+        let inputs = crate::unit::fresh::fresh_inputs(function, &recorded_args, seed, per_fn);
         if inputs.is_empty() {
             continue;
         }
@@ -1373,10 +1373,10 @@ pub fn gate(runner: &Runner, root: &Path, project: &Path, opts: &GateOptions) ->
 
     // Static guards on the port and the recording (cheat guards against
     // shortcutting the port).
-    let recording = crate::checks::verify_recording(project, &manifest);
-    let recording_ok = !matches!(recording, crate::checks::RecordingState::Tampered(_));
+    let recording = crate::unit::checks::verify_recording(project, &manifest);
+    let recording_ok = !matches!(recording, crate::unit::checks::RecordingState::Tampered(_));
     let original_text = fs::read_to_string(project.join(&manifest.unit)).unwrap_or_default();
-    let guard = crate::checks::guard(&manifest, &port, &original_text, &cases);
+    let guard = crate::unit::checks::guard(&manifest, &port, &original_text, &cases);
     let exports_ok = guard.exports_ok();
     let purity_ok = guard.purity_ok();
     let literals_ok = guard.literals_ok();
@@ -1469,7 +1469,7 @@ pub fn gate(runner: &Runner, root: &Path, project: &Path, opts: &GateOptions) ->
         "  [{}] recording: {}",
         if recording_ok { "ok" } else { "FAIL" },
         match &recording {
-            crate::checks::RecordingState::Intact {
+            crate::unit::checks::RecordingState::Intact {
                 cases,
                 total,
                 sha256,
@@ -1484,9 +1484,9 @@ pub fn gate(runner: &Runner, root: &Path, project: &Path, opts: &GateOptions) ->
                     format!("{cases} recorded cases intact (sha256 {})", &sha256[..12])
                 }
             }
-            crate::checks::RecordingState::Unsealed =>
+            crate::unit::checks::RecordingState::Unsealed =>
                 "no seal yet (re-run `blood-anything record` to seal cases.jsonl)".to_string(),
-            crate::checks::RecordingState::Tampered(why) =>
+            crate::unit::checks::RecordingState::Tampered(why) =>
                 format!("{why}; re-run `blood-anything record {}`", manifest.unit),
         }
     );
@@ -1694,7 +1694,7 @@ pub fn gate(runner: &Runner, root: &Path, project: &Path, opts: &GateOptions) ->
             at,
             waived: replay.waived,
         });
-        manifest.baseline = Some(crate::checks::Baseline {
+        manifest.baseline = Some(crate::unit::checks::Baseline {
             port_tests: guard.port_tests,
             port_asserts: guard.port_asserts,
         });

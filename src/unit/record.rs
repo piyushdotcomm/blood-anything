@@ -11,11 +11,11 @@ use anyhow::{Context, Result, anyhow, bail};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::bloodport::{self, PortManifest};
-use crate::python;
-use crate::runner;
-use crate::ts;
-use crate::types::{self, SourceLang};
+use crate::languages::python;
+use crate::languages::ts;
+use crate::toolchain::runner;
+use crate::unit::bloodport::{self, PortManifest};
+use crate::unit::types::{self, SourceLang};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -114,7 +114,7 @@ pub fn run_recorder(
     root: &Path,
     lang: SourceLang,
     unit_abs: &Path,
-    function: &crate::bloodport::Function,
+    function: &crate::unit::bloodport::Function,
     inputs: &[Vec<Value>],
     tag: &str,
 ) -> Result<Vec<RecordedCall>> {
@@ -174,21 +174,29 @@ pub fn run_recorder(
             fs::read_to_string(&out_path)
                 .with_context(|| format!("recorder produced no output for {}", function.name))?
         }
-        SourceLang::Rust => crate::rust_lang::run(project, unit_abs, function, inputs, tag)?,
-        SourceLang::Java => crate::java_lang::run(project, unit_abs, function, inputs, tag)?,
-        SourceLang::C => crate::c_lang::run(project, unit_abs, function, inputs, tag)?,
-        SourceLang::Go => crate::go_lang::run(project, root, unit_abs, function, inputs, tag)?,
-        SourceLang::Ruby => crate::ruby_lang::run(project, root, unit_abs, function, inputs, tag)?,
-        SourceLang::Php => crate::php_lang::run(project, root, unit_abs, function, inputs, tag)?,
-        SourceLang::Csharp => crate::csharp_lang::run(project, unit_abs, function, inputs, tag)?,
+        SourceLang::Rust => crate::languages::rust::run(project, unit_abs, function, inputs, tag)?,
+        SourceLang::Java => crate::languages::java::run(project, unit_abs, function, inputs, tag)?,
+        SourceLang::C => crate::languages::c::run(project, unit_abs, function, inputs, tag)?,
+        SourceLang::Go => {
+            crate::languages::go::run(project, root, unit_abs, function, inputs, tag)?
+        }
+        SourceLang::Ruby => {
+            crate::languages::ruby::run(project, root, unit_abs, function, inputs, tag)?
+        }
+        SourceLang::Php => {
+            crate::languages::php::run(project, root, unit_abs, function, inputs, tag)?
+        }
+        SourceLang::Csharp => {
+            crate::languages::csharp::run(project, unit_abs, function, inputs, tag)?
+        }
         SourceLang::Kotlin => {
-            crate::kotlin_lang::run(project, root, unit_abs, function, inputs, tag)?
+            crate::languages::kotlin::run(project, root, unit_abs, function, inputs, tag)?
         }
         SourceLang::Powershell => {
-            crate::pwsh_lang::run(project, root, unit_abs, function, inputs, tag)?
+            crate::languages::powershell::run(project, root, unit_abs, function, inputs, tag)?
         }
         SourceLang::Swift => {
-            crate::swift_lang::run(project, root, unit_abs, function, inputs, tag)?
+            crate::languages::swift::run(project, root, unit_abs, function, inputs, tag)?
         }
     };
     let mut calls = Vec::new();
@@ -273,43 +281,43 @@ pub fn record(
             python::parse_functions(project, &unit_abs, py_host.as_ref().unwrap())?
         }
         SourceLang::Rust => {
-            let parsed = crate::rust_lang::parse_functions(&source);
+            let parsed = crate::languages::rust::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Java => {
-            let parsed = crate::java_lang::parse_functions(&source);
+            let parsed = crate::languages::java::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::C => {
-            let parsed = crate::c_lang::parse_functions(&source);
+            let parsed = crate::languages::c::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Go => {
-            let parsed = crate::go_lang::parse_functions(&source);
+            let parsed = crate::languages::go::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Ruby => {
-            let parsed = crate::ruby_lang::parse_functions(&source);
+            let parsed = crate::languages::ruby::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Php => {
-            let parsed = crate::php_lang::parse_functions(&source);
+            let parsed = crate::languages::php::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Csharp => {
-            let parsed = crate::csharp_lang::parse_functions(&source);
+            let parsed = crate::languages::csharp::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Kotlin => {
-            let parsed = crate::kotlin_lang::parse_functions(&source);
+            let parsed = crate::languages::kotlin::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Powershell => {
-            let parsed = crate::pwsh_lang::parse_functions(&source);
+            let parsed = crate::languages::powershell::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
         SourceLang::Swift => {
-            let parsed = crate::swift_lang::parse_functions(&source);
+            let parsed = crate::languages::swift::parse_functions(&source);
             (parsed.functions, parsed.skipped)
         }
     };
@@ -638,7 +646,7 @@ pub fn record(
     }
     // Seal the recorded lines so later edits or deletions of cases.jsonl fail
     // the recording check (appended lines from `fuzz --keep` stay legal).
-    manifest.recorded = Some(crate::checks::seal_cases(&cases));
+    manifest.recorded = Some(crate::unit::checks::seal_cases(&cases));
     bloodport::write_manifest(project, &manifest)?;
     bloodport::write_replay(project, &manifest, &cases)?;
 

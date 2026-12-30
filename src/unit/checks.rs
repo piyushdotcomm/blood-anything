@@ -23,8 +23,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
-use crate::bloodport::PortManifest;
-use crate::record::{self, Case, Outcome};
+use crate::unit::bloodport::PortManifest;
+use crate::unit::record::{self, Case, Outcome};
 
 pub const EXEMPT_MARKER: &str = "// recorded-literal:";
 
@@ -489,8 +489,8 @@ pub fn verify_recording(project: &Path, manifest: &PortManifest) -> RecordingSta
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bloodport::{Function, Param};
-    use crate::types::{SourceLang, Ty};
+    use crate::unit::bloodport::{Function, Param};
+    use crate::unit::types::{SourceLang, Ty};
     use serde_json::json;
 
     fn manifest() -> PortManifest {

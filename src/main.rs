@@ -1,38 +1,19 @@
-mod analyze;
 mod app;
-mod app_front;
-mod bench;
-mod bloodport;
-mod c_lang;
-mod checks;
-mod csharp_lang;
-mod fresh;
-mod go_lang;
-mod java_lang;
-mod kotlin_lang;
+mod languages;
 mod mcp;
-mod php_lang;
-mod probe;
-mod pwsh_lang;
-mod python;
-mod record;
-mod report;
-mod ruby_lang;
-mod runner;
-mod rust_lang;
-mod selftest;
-mod swift_lang;
 mod toolchain;
-mod ts;
-mod types;
+mod unit;
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use anyhow::{Context, Result, anyhow, bail};
 use clap::{Parser, Subcommand};
-use probe::{DialectManifest, drift};
-use runner::Runner;
+
+use app::front as app_front;
+use toolchain::probe::{self, DialectManifest, drift};
+use toolchain::runner::{self, Runner};
+use unit::{analyze, bench, bloodport, record, report, selftest};
 
 #[derive(Parser)]
 #[command(

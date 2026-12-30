@@ -28,8 +28,8 @@ use std::process::Command;
 
 use anyhow::{Context, Result};
 
-const UNIT_TS: &str = include_str!("../examples/textkit/src/textkit.ts");
-const GOOD_PORT: &str = include_str!("../examples/textkit/blood-port/src/port.blood");
+const UNIT_TS: &str = include_str!("../../examples/textkit/src/textkit.ts");
+const GOOD_PORT: &str = include_str!("../../examples/textkit/blood-port/src/port.blood");
 const FIXED_SEED: &str = "7";
 
 fn run_cli(project: &Path, root: &Path, args: &[&str]) -> Result<(bool, String)> {
@@ -97,7 +97,7 @@ pub fn run(root: &Path) -> Result<bool> {
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
-    let package = crate::record::package_name(&dir_name);
+    let package = crate::unit::record::package_name(&dir_name);
     let good = GOOD_PORT.replace("namespace textkit_port", &format!("namespace {package}"));
     let port_path = project.join("blood-port/src/port.blood");
     let stub = fs::read_to_string(&port_path)?;
@@ -194,19 +194,19 @@ pub fn run(root: &Path) -> Result<bool> {
 
     // 6. A lookup table of every recorded answer passes diff, but held-out
     //    fresh inputs catch it in gate.
-    let cases = crate::record::read_cases(&project)?;
+    let cases = crate::unit::record::read_cases(&project)?;
     let mut chain = String::new();
     let mut table_rows = 0usize;
     for case in &cases {
         if case.func == "double"
-            && let crate::record::Outcome::Ok { ok } = &case.outcome
+            && let crate::unit::record::Outcome::Ok { ok } = &case.outcome
             && let (Some(arg), Some(expected)) =
                 (case.args.first().and_then(|v| v.as_f64()), ok.as_f64())
         {
             chain.push_str(&format!(
                 "if n == {} {{ {} }} else ",
-                crate::types::lit_f64(arg),
-                crate::types::lit_f64(expected)
+                crate::unit::types::lit_f64(arg),
+                crate::unit::types::lit_f64(expected)
             ));
             table_rows += 1;
         }
@@ -246,14 +246,14 @@ pub fn run(root: &Path) -> Result<bool> {
     let mut slug_rows = 0usize;
     for case in &cases {
         if case.func == "slugify"
-            && let crate::record::Outcome::Ok { ok } = &case.outcome
+            && let crate::unit::record::Outcome::Ok { ok } = &case.outcome
             && let (Some(arg), Some(result)) =
                 (case.args.first().and_then(|v| v.as_str()), ok.as_str())
         {
             slug_chain.push_str(&format!(
                 "if text == {} {{ {} }} else ",
-                crate::types::lit_str(arg),
-                crate::types::lit_str(result)
+                crate::unit::types::lit_str(arg),
+                crate::unit::types::lit_str(result)
             ));
             slug_rows += 1;
         }

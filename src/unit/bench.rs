@@ -12,10 +12,10 @@ use std::time::Instant;
 
 use anyhow::{Result, bail};
 
-use crate::bloodport::{self, PortManifest, SourceStatus};
-use crate::record::{self, Case, Outcome};
-use crate::runner::{self, Runner};
-use crate::types::{SourceLang, Ty};
+use crate::toolchain::runner::{self, Runner};
+use crate::unit::bloodport::{self, PortManifest, SourceStatus};
+use crate::unit::record::{self, Case, Outcome};
+use crate::unit::types::{SourceLang, Ty};
 
 fn benchable(ty: &Ty) -> bool {
     matches!(ty, Ty::Str | Ty::F64 | Ty::I64 | Ty::Bool | Ty::Vec { .. })

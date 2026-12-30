@@ -6,7 +6,7 @@
 //! wildcard. `app replay` runs any build against the same cases and writes a
 //! deterministic `cases/replay-report.md` with a "Distinct differences" table
 //! and a first-difference location (line, column, JSON path or status change)
-//! per failing field. The front door, wire and lift live in `app_front.rs`.
+//! per failing field. The front door, wire, lift and drift live in `front.rs`.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -21,8 +21,8 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::runner::{self, Runner};
 use crate::toolchain;
+use crate::toolchain::runner::{self, Runner};
 
 pub const APP_DIR: &str = "blood-app";
 pub const CASES_DIR: &str = "app-cases";
@@ -2425,3 +2425,5 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 }
+
+pub mod front;

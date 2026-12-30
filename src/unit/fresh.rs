@@ -10,8 +10,8 @@ use std::collections::HashSet;
 
 use serde_json::{Map, Value, json};
 
-use crate::bloodport::Function;
-use crate::types::Ty;
+use crate::unit::bloodport::Function;
+use crate::unit::types::Ty;
 
 /// xorshift64*: small, deterministic, good enough for inputs.
 pub struct Rng(u64);
@@ -356,8 +356,8 @@ pub fn fresh_inputs(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::bloodport::Param;
-    use crate::types::{Field, Variant};
+    use crate::unit::bloodport::Param;
+    use crate::unit::types::{Field, Variant};
 
     fn f(params: Vec<(&str, Ty)>, ret: Ty) -> Function {
         Function {

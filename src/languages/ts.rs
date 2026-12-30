@@ -9,8 +9,8 @@
 
 use std::collections::HashMap;
 
-use crate::bloodport::{Function, Param};
-use crate::types::{Field, Ty, Variant, pascal_case, variant_name};
+use crate::unit::bloodport::{Function, Param};
+use crate::unit::types::{Field, Ty, Variant, pascal_case, variant_name};
 
 /// The JS recorder: runs one exported function on a JSON list of argument
 /// arrays and writes one result per line. Arguments: unit, fn, inputs, out.

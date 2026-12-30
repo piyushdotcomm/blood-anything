@@ -1,4 +1,4 @@
-﻿//! `blood-anything analyze [PATH]`: a static, no-model plan of which files in
+//! `blood-anything analyze [PATH]`: a static, no-model plan of which files in
 //! a repository are worth porting first: bridgeable functions vs skipped ones,
 //! and risk indicators that make a port harder to check (I/O, network, time,
 //! randomness, threads).
@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 
 use anyhow::Result;
 
-use crate::bloodport::Function;
-use crate::types::SourceLang;
+use crate::unit::bloodport::Function;
+use crate::unit::types::SourceLang;
 
 const SKIP_DIRS: &[&str] = &[
     "target",
@@ -241,54 +241,56 @@ pub fn run(root: &Path, target: &Path) -> Result<()> {
             .unwrap_or_else(|_| file.to_string_lossy().replace('\\', "/"));
         let parsed: Result<(Vec<Function>, usize), String> = match lang {
             SourceLang::Ts => {
-                let r = crate::ts::parse_functions(&source);
+                let r = crate::languages::ts::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Rust => {
-                let r = crate::rust_lang::parse_functions(&source);
+                let r = crate::languages::rust::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Java => {
-                let r = crate::java_lang::parse_functions(&source);
+                let r = crate::languages::java::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::C => {
-                let r = crate::c_lang::parse_functions(&source);
+                let r = crate::languages::c::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Go => {
-                let r = crate::go_lang::parse_functions(&source);
+                let r = crate::languages::go::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Ruby => {
-                let r = crate::ruby_lang::parse_functions(&source);
+                let r = crate::languages::ruby::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Php => {
-                let r = crate::php_lang::parse_functions(&source);
+                let r = crate::languages::php::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Csharp => {
-                let r = crate::csharp_lang::parse_functions(&source);
+                let r = crate::languages::csharp::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Kotlin => {
-                let r = crate::kotlin_lang::parse_functions(&source);
+                let r = crate::languages::kotlin::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Powershell => {
-                let r = crate::pwsh_lang::parse_functions(&source);
+                let r = crate::languages::powershell::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
             SourceLang::Swift => {
-                let r = crate::swift_lang::parse_functions(&source);
+                let r = crate::languages::swift::parse_functions(&source);
                 Ok((r.functions, r.skipped.len()))
             }
-            SourceLang::Python => match crate::runner::python_host(root) {
-                Some(host) => match crate::python::parse_functions(&scratch, file, &host) {
-                    Ok((f, s)) => Ok((f, s.len())),
-                    Err(e) => Err(format!("Python parse failed: {e}")),
-                },
+            SourceLang::Python => match crate::toolchain::runner::python_host(root) {
+                Some(host) => {
+                    match crate::languages::python::parse_functions(&scratch, file, &host) {
+                        Ok((f, s)) => Ok((f, s.len())),
+                        Err(e) => Err(format!("Python parse failed: {e}")),
+                    }
+                }
                 None => Err("python3 is not available here".to_string()),
             },
         };

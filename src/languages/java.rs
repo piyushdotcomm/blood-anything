@@ -15,8 +15,8 @@ use std::process::Command;
 use anyhow::{Result, bail};
 use serde_json::Value;
 
-use crate::bloodport::{Function, Param};
-use crate::types::Ty;
+use crate::unit::bloodport::{Function, Param};
+use crate::unit::types::Ty;
 
 #[derive(Debug, Default)]
 pub struct JavaParse {

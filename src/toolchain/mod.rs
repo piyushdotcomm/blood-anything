@@ -1,5 +1,5 @@
-//! Resolve, download, verify and install Blood toolchains, and remember which
-//! versions alias keeps its cache.
+//! Toolchain install, runner and dialect probe: resolve, download, verify and
+//! install Blood toolchains, and remember which versions alias keeps its cache.
 //!
 //! Root layout (default: `<project>/.blood-anything`, override with `--root` or
 //! `BLOOD_ANYTHING_HOME`):
@@ -425,3 +425,6 @@ pub fn blood_bin(root: &Path, tc: &Toolchain) -> PathBuf {
         .join(format!("v{}", tc.version))
         .join(&tc.bin)
 }
+
+pub mod probe;
+pub mod runner;

@@ -15,7 +15,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 
-use crate::runner::Runner;
+use crate::toolchain::runner::Runner;
 
 pub const PACKAGE: &str = "Package {\n    name: \"probe\"\n    version: \"0.1.0\"\n}\n";
 

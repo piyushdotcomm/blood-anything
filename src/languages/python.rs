@@ -12,9 +12,9 @@ use std::path::Path;
 use anyhow::{Context, Result, bail};
 use serde::Deserialize;
 
-use crate::bloodport::{Function, Param};
-use crate::runner::PythonHost;
-use crate::types::Ty;
+use crate::toolchain::runner::PythonHost;
+use crate::unit::bloodport::{Function, Param};
+use crate::unit::types::Ty;
 
 pub type Skipped = Vec<(String, String)>;
 
