@@ -183,7 +183,7 @@ Blood runs in the same band as C, Rust and Go on the integer and float loops (wi
 
 | Directory | Contents |
 | --- | --- |
-| [`src/`](src/) | The `blood-anything` binary: type model, language plugins, recorders, gate, waivers, whole-app front door, MCP server |
+| [`src/`](src/) | The `blood-anything` binary by concern: `unit/` (type model, guards, port generator, gate, record, report, analyze, bench, selftest), `languages/` (12 source plugins), `toolchain/` (installer, runner, dialect probe), `app/` (whole-app record, replay, front door), `mcp.rs` and `main.rs` |
 | [`tests/loop.rs`](tests/loop.rs) | 9 end-to-end tests: unit loops for all twelve languages, `vercel/ms`, `--from-tests`, and the whole-app front door |
 | [`examples/`](examples/README.md) | 14 runnable ports, each with its recording, sealed cases, port and gate state |
 | [`benchmarks/`](benchmarks/) | Sources for ten languages, `run.py`, `RESULTS.md` and `HISTORY.md` |

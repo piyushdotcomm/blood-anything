@@ -1,4 +1,4 @@
-﻿# textcli
+# textcli
 
 A tiny demo CLI used by the whole-app front door example in Blood-Anything.
 It imports the unit in `src/textlib.js`.

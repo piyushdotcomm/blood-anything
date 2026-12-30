@@ -1,4 +1,4 @@
-﻿# Benchmark history
+# Benchmark history
 
 Blood-Anything benchmark runs over time (full tables live in RESULTS.md; rerun with
 `wsl -d Ubuntu -- python3 benchmarks/run.py`).

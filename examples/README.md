@@ -35,7 +35,7 @@ blood-anything --root ../../.blood-anything gate --held-out-seed 23
 
 ## Whole app
 
-[`apptext`](apptext) is a small Node CLI (`textcli`) that calls the `src/textlib.js` unit. It is recorded, front-doored, wired to the `slugify`, `count` and app-name routes, implemented in `blood-app/src/units/apptext.blood`, and lifted to a pure Blood binary. `glue.blood` holds the implemented glue as a reference fixture.
+[`apptext`](apptext) is a small Node CLI (`textcli`) that calls the `src/textlib.js` unit. It is recorded, front-doored, wired to the `slugify`, `count` and app-name routes, implemented in `blood-app/src/units/apptext.blood`, and lifted to a pure Blood binary.
 
 ```sh
 cd examples/apptext

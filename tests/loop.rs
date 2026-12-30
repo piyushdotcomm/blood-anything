@@ -880,13 +880,7 @@ fn whole_app_front_door_wire_and_lift() {
     let _ = fs::remove_dir_all(project.parent().unwrap());
     fs::create_dir_all(project.join("src")).unwrap();
     let example = repo().join("examples/apptext");
-    for rel in [
-        "cli.mjs",
-        "README.md",
-        "inputs.jsonl",
-        "glue.blood",
-        "src/textlib.js",
-    ] {
+    for rel in ["cli.mjs", "README.md", "inputs.jsonl", "src/textlib.js"] {
         fs::copy(example.join(rel), project.join(rel)).unwrap();
     }
     let port_text = fs::read_to_string(example.join("blood-port/src/port.blood")).unwrap();
@@ -985,7 +979,7 @@ fn whole_app_front_door_wire_and_lift() {
 
     // 6. Implement the glue: replay passes at 0% fallback.
     fs::copy(
-        example.join("glue.blood"),
+        example.join("blood-app/src/units/apptext.blood"),
         project.join("blood-app/src/units/apptext.blood"),
     )
     .unwrap();

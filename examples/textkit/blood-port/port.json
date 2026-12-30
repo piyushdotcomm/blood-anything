@@ -242,11 +242,11 @@
       }
     }
   ],
-  "unit_sha256": "7434bb0c5ffe90d25f3343d56842827dcd399240ceb90b744d856ef74d4935c2",
+  "unit_sha256": "bcf4246ed540e55d62eb28ed7847cf7db97341c2ffecd21d9a570e056d7db899",
   "verified": {
     "blood_version": "0.0.28",
     "cases": 233,
-    "at": 1798670218,
+    "at": 1798672321,
     "waived": 0
   },
   "recorded": {

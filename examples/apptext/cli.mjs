@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 // textcli: the original CLI the whole-app front door demo ports to Blood.
 // It calls the unit in src/textlib.ts.
 import { slugify, countWords } from "./src/textlib.js";

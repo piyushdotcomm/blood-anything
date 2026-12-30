@@ -1,13 +1,16 @@
+# Rust build output
 /target
+
+# Toolchain and recorder caches
 /.blood-anything
-*.part
-
-__pycache__/
 examples/*/.blood-anything/
+__pycache__/
 
+# Generated reports and binaries
+**/blood-port/REPORT.md
+examples/*/blood-app/bin/
 benchmarks/bin/
 benchmarks/csharp/obj/
 benchmarks/csharp/bin/
 
-examples/apptext/blood-app/bin/
-examples/apptext/.blood-anything/
+*.part

@@ -1,4 +1,4 @@
-﻿"""A small text/number toolkit: the demo unit for Blood-Anything with a Python source."""
+"""A small text/number toolkit: the demo unit for Blood-Anything with a Python source."""
 
 import math
 

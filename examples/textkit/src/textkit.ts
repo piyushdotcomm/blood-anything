@@ -1,4 +1,4 @@
-﻿// A small text/number toolkit: the demo unit for Blood-Anything's record â†’ port â†’ replay loop.
+// A small text/number toolkit: the demo unit for Blood-Anything's record â†’ port â†’ replay loop.
 
 export interface User {
   id: number;
