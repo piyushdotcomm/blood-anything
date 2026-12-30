@@ -1,0 +1,65 @@
+namespace textkit_port
+
+// Port of src/textkit.ts. This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+// Types generated from the recorded signatures.
+@derive(Eq, Show)
+pub struct User { id: f64, name: str, tags: Vec<str> }
+
+@derive(Copy, Eq, Show)
+pub enum Mode { Open, Closed }
+
+// The failure every port reports; only present when a recorded call threw.
+pub struct PortFault { message: str }
+
+pub fn double(n: f64) -> f64 {
+    n * 2.0
+}
+
+pub fn clamp(n: f64, lo: f64, hi: f64) -> f64 {
+    if n < lo { lo } else if n > hi { hi } else { n }
+}
+
+pub fn slugify(text: str) -> str {
+    let lower: str = std.text.lower(text.trim())
+    let parts: Vec<str> = lower.split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    std.text.join(kept, "-")
+}
+
+pub fn isBlank(text: str) -> bool {
+    text.trim().len() == 0u64
+}
+
+pub fn parsePositive(text: str) -> f64 fails { PortFault } {
+    let trimmed: str = text.trim()
+    if trimmed.len() == 0u64 { fail PortFault { message: "empty input" } }
+    let value: f64 = std.num.parse_f64(trimmed) ?? -1.0
+    if value <= 0.0 { fail PortFault { message: "not a positive number" } }
+    value
+}
+
+pub fn doubleAll(xs: Vec<f64>) -> Vec<f64> {
+    xs.map { x => x * 2.0 }
+}
+
+pub fn firstOrNull(xs: Vec<f64>) -> Option<f64> {
+    if xs.len() == 0u64 { .None } else { .Some(xs[0]) }
+}
+
+pub fn modeLabel(mode: Mode) -> str {
+    match mode {
+        .Open => "Open",
+        .Closed => "Closed",
+    }
+}
+
+pub fn makeUser(id: f64, name: str, tags: Vec<str>) -> User {
+    User { id: id, name: name.trim(), tags: tags.clone() }
+}
+
+pub fn displayName(user: User) -> str {
+    let trimmed: str = user.name.trim()
+    if trimmed.len() == 0u64 { "anonymous" } else { trimmed }
+}

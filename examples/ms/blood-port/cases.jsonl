@@ -1,0 +1,88 @@
+{"id":1,"fn":"parse","args":[""],"outcome":{"throw":"Value provided to ms.parse() must be a string with length between 1 and 99. value=\"\""}}
+{"id":2,"fn":"parse","args":["42"],"outcome":{"ok":42}}
+{"id":3,"fn":"parse","args":["0"],"outcome":{"ok":0}}
+{"id":4,"fn":"parse","args":["-2.5"],"outcome":{"ok":-2.5}}
+{"id":5,"fn":"parse","args":["2 days"],"outcome":{"ok":172800000}}
+{"id":6,"fn":"parse","args":["1d"],"outcome":{"ok":86400000}}
+{"id":7,"fn":"parse","args":["1.5h"],"outcome":{"ok":5400000}}
+{"id":8,"fn":"parse","args":["500ms"],"outcome":{"ok":500}}
+{"id":9,"fn":"parse","args":["2 minutes"],"outcome":{"ok":120000}}
+{"id":10,"fn":"parse","args":["-3m"],"outcome":{"ok":-180000}}
+{"id":11,"fn":"parse","args":["1w"],"outcome":{"ok":604800000}}
+{"id":12,"fn":"parse","args":["2y"],"outcome":{"ok":63115200000}}
+{"id":13,"fn":"parse","args":["1mo"],"outcome":{"ok":2629800000}}
+{"id":14,"fn":"parse","args":["10s"],"outcome":{"ok":10000}}
+{"id":15,"fn":"parse","args":["1 yr"],"outcome":{"ok":31557600000}}
+{"id":16,"fn":"parse","args":["2 Years"],"outcome":{"ok":63115200000}}
+{"id":17,"fn":"parse","args":[".5s"],"outcome":{"ok":500}}
+{"id":18,"fn":"parse","args":["3.5 "],"outcome":{"ok":3.5}}
+{"id":19,"fn":"format","args":[0,null],"outcome":{"ok":"0ms"}}
+{"id":20,"fn":"format","args":[0,{"long":null}],"outcome":{"ok":"0ms"}}
+{"id":21,"fn":"format","args":[0,{"long":true}],"outcome":{"ok":"0 ms"}}
+{"id":22,"fn":"format","args":[0,{"long":false}],"outcome":{"ok":"0ms"}}
+{"id":23,"fn":"format","args":[1,null],"outcome":{"ok":"1ms"}}
+{"id":24,"fn":"format","args":[1,{"long":null}],"outcome":{"ok":"1ms"}}
+{"id":25,"fn":"format","args":[1,{"long":true}],"outcome":{"ok":"1 ms"}}
+{"id":26,"fn":"format","args":[1,{"long":false}],"outcome":{"ok":"1ms"}}
+{"id":27,"fn":"format","args":[-1,null],"outcome":{"ok":"-1ms"}}
+{"id":28,"fn":"format","args":[-1,{"long":null}],"outcome":{"ok":"-1ms"}}
+{"id":29,"fn":"format","args":[-1,{"long":true}],"outcome":{"ok":"-1 ms"}}
+{"id":30,"fn":"format","args":[-1,{"long":false}],"outcome":{"ok":"-1ms"}}
+{"id":31,"fn":"format","args":[2,null],"outcome":{"ok":"2ms"}}
+{"id":32,"fn":"format","args":[2,{"long":null}],"outcome":{"ok":"2ms"}}
+{"id":33,"fn":"format","args":[2,{"long":true}],"outcome":{"ok":"2 ms"}}
+{"id":34,"fn":"format","args":[2,{"long":false}],"outcome":{"ok":"2ms"}}
+{"id":35,"fn":"format","args":[3,null],"outcome":{"ok":"3ms"}}
+{"id":36,"fn":"format","args":[3,{"long":null}],"outcome":{"ok":"3ms"}}
+{"id":37,"fn":"format","args":[3,{"long":true}],"outcome":{"ok":"3 ms"}}
+{"id":38,"fn":"format","args":[3,{"long":false}],"outcome":{"ok":"3ms"}}
+{"id":39,"fn":"format","args":[7,null],"outcome":{"ok":"7ms"}}
+{"id":40,"fn":"format","args":[7,{"long":null}],"outcome":{"ok":"7ms"}}
+{"id":41,"fn":"format","args":[7,{"long":true}],"outcome":{"ok":"7 ms"}}
+{"id":42,"fn":"format","args":[7,{"long":false}],"outcome":{"ok":"7ms"}}
+{"id":43,"fn":"format","args":[10,null],"outcome":{"ok":"10ms"}}
+{"id":44,"fn":"format","args":[10,{"long":null}],"outcome":{"ok":"10ms"}}
+{"id":45,"fn":"format","args":[10,{"long":true}],"outcome":{"ok":"10 ms"}}
+{"id":46,"fn":"format","args":[10,{"long":false}],"outcome":{"ok":"10ms"}}
+{"id":47,"fn":"format","args":[-4,null],"outcome":{"ok":"-4ms"}}
+{"id":48,"fn":"format","args":[-4,{"long":null}],"outcome":{"ok":"-4ms"}}
+{"id":49,"fn":"format","args":[-4,{"long":true}],"outcome":{"ok":"-4 ms"}}
+{"id":50,"fn":"format","args":[-4,{"long":false}],"outcome":{"ok":"-4ms"}}
+{"id":51,"fn":"format","args":[0.5,null],"outcome":{"ok":"0.5ms"}}
+{"id":52,"fn":"format","args":[0.5,{"long":null}],"outcome":{"ok":"0.5ms"}}
+{"id":53,"fn":"format","args":[0.5,{"long":true}],"outcome":{"ok":"0.5 ms"}}
+{"id":54,"fn":"format","args":[0.5,{"long":false}],"outcome":{"ok":"0.5ms"}}
+{"id":55,"fn":"format","args":[-1.5,null],"outcome":{"ok":"-1.5ms"}}
+{"id":56,"fn":"format","args":[-1.5,{"long":null}],"outcome":{"ok":"-1.5ms"}}
+{"id":57,"fn":"format","args":[-1.5,{"long":true}],"outcome":{"ok":"-1.5 ms"}}
+{"id":58,"fn":"format","args":[-1.5,{"long":false}],"outcome":{"ok":"-1.5ms"}}
+{"id":59,"fn":"format","args":[2.25,null],"outcome":{"ok":"2.25ms"}}
+{"id":60,"fn":"format","args":[2.25,{"long":null}],"outcome":{"ok":"2.25ms"}}
+{"id":61,"fn":"format","args":[2.25,{"long":true}],"outcome":{"ok":"2.25 ms"}}
+{"id":62,"fn":"format","args":[2.25,{"long":false}],"outcome":{"ok":"2.25ms"}}
+{"id":63,"fn":"format","args":[100,null],"outcome":{"ok":"100ms"}}
+{"id":64,"fn":"format","args":[100,{"long":null}],"outcome":{"ok":"100ms"}}
+{"id":65,"fn":"format","args":[100,{"long":true}],"outcome":{"ok":"100 ms"}}
+{"id":66,"fn":"format","args":[100,{"long":false}],"outcome":{"ok":"100ms"}}
+{"id":67,"fn":"format","args":[1000,null],"outcome":{"ok":"1s"}}
+{"id":68,"fn":"format","args":[1000,{"long":null}],"outcome":{"ok":"1s"}}
+{"id":69,"fn":"format","args":[1000,{"long":true}],"outcome":{"ok":"1 second"}}
+{"id":70,"fn":"format","args":[1000,{"long":false}],"outcome":{"ok":"1s"}}
+{"id":71,"fn":"format","args":[-0.25,null],"outcome":{"ok":"-0.25ms"}}
+{"id":72,"fn":"format","args":[-0.25,{"long":null}],"outcome":{"ok":"-0.25ms"}}
+{"id":73,"fn":"format","args":[-0.25,{"long":true}],"outcome":{"ok":"-0.25 ms"}}
+{"id":74,"fn":"format","args":[-0.25,{"long":false}],"outcome":{"ok":"-0.25ms"}}
+{"id":75,"fn":"format","args":[1000,null],"outcome":{"ok":"1s"}}
+{"id":76,"fn":"format","args":[60000,null],"outcome":{"ok":"1m"}}
+{"id":77,"fn":"format","args":[3600000,{"long":true}],"outcome":{"ok":"1 hour"}}
+{"id":78,"fn":"format","args":[86400000,{"long":true}],"outcome":{"ok":"1 day"}}
+{"id":79,"fn":"format","args":[604800000,null],"outcome":{"ok":"1w"}}
+{"id":80,"fn":"format","args":[31557600000,null],"outcome":{"ok":"1y"}}
+{"id":81,"fn":"format","args":[2629800000,null],"outcome":{"ok":"1mo"}}
+{"id":82,"fn":"format","args":[1500,null],"outcome":{"ok":"2s"}}
+{"id":83,"fn":"format","args":[90000000,{"long":true}],"outcome":{"ok":"1 day"}}
+{"id":84,"fn":"format","args":[120000,{"long":true}],"outcome":{"ok":"2 minutes"}}
+{"id":85,"fn":"format","args":[1500,{"long":true}],"outcome":{"ok":"2 seconds"}}
+{"id":86,"fn":"format","args":[-60000,null],"outcome":{"ok":"-1m"}}
+{"id":87,"fn":"format","args":[0,{"long":false}],"outcome":{"ok":"0ms"}}
+{"id":88,"fn":"format","args":[31557600000,{"long":true}],"outcome":{"ok":"1 year"}}

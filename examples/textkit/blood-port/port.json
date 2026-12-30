@@ -1,0 +1,260 @@
+{
+  "unit": "src/textkit.ts",
+  "language": "ts",
+  "package": "textkit_port",
+  "functions": [
+    {
+      "name": "double",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "isBlank",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "bool"
+      }
+    },
+    {
+      "name": "parsePositive",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "doubleAll",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "vec",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    },
+    {
+      "name": "firstOrNull",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "option",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    },
+    {
+      "name": "modeLabel",
+      "params": [
+        {
+          "name": "mode",
+          "ty": {
+            "kind": "enum",
+            "name": "Mode",
+            "variants": [
+              {
+                "wire": "open",
+                "name": "Open"
+              },
+              {
+                "wire": "closed",
+                "name": "Closed"
+              }
+            ]
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "makeUser",
+      "params": [
+        {
+          "name": "id",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "name",
+          "ty": {
+            "kind": "str"
+          }
+        },
+        {
+          "name": "tags",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "str"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "struct",
+        "name": "User",
+        "fields": [
+          {
+            "name": "id",
+            "ty": {
+              "kind": "f64"
+            }
+          },
+          {
+            "name": "name",
+            "ty": {
+              "kind": "str"
+            }
+          },
+          {
+            "name": "tags",
+            "ty": {
+              "kind": "vec",
+              "elem": {
+                "kind": "str"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "displayName",
+      "params": [
+        {
+          "name": "user",
+          "ty": {
+            "kind": "struct",
+            "name": "User",
+            "fields": [
+              {
+                "name": "id",
+                "ty": {
+                  "kind": "f64"
+                }
+              },
+              {
+                "name": "name",
+                "ty": {
+                  "kind": "str"
+                }
+              },
+              {
+                "name": "tags",
+                "ty": {
+                  "kind": "vec",
+                  "elem": {
+                    "kind": "str"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    }
+  ],
+  "unit_sha256": "7434bb0c5ffe90d25f3343d56842827dcd399240ceb90b744d856ef74d4935c2",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 233,
+    "at": 1798670218,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 233,
+    "sha256": "454b52408bc3ac9adc9c1b858e7306508fcaa3edc243a8daa163a3c21f030dfd"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}

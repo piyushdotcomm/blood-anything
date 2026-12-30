@@ -1,0 +1,161 @@
+namespace ms_port
+
+// Blood port of vercel/ms `parse` and `format` (src/index.ts). This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+@derive(Copy, Eq, Show)
+pub struct Options { long: Option<bool> }
+
+pub struct PortFault { message: str }
+
+// Unit magnitudes, derived exactly like the original (s = 1000; m = s * 60; ...).
+fn ms_s() -> f64 { 1000.0 }
+
+fn ms_m() -> f64 { ms_s() * 60.0 }
+
+fn ms_h() -> f64 { ms_m() * 60.0 }
+
+fn ms_d() -> f64 { ms_h() * 24.0 }
+
+fn ms_w() -> f64 { ms_d() * 7.0 }
+
+fn ms_y() -> f64 { ms_d() * 365.25 }
+
+fn ms_mo() -> f64 { ms_y() / 12.0 }
+
+fn is_plural(ms_abs: f64, n: f64) -> bool {
+    ms_abs >= n * 1.5
+}
+
+fn js_round_i(x: f64) -> i64 {
+    let shifted: f64 = x + 0.5
+    let t: i64 = shifted.to_i64()
+    let tf: f64 = t.to_f64()
+    if shifted < 0.0 && tf != shifted { t - 1i64 } else { t }
+}
+
+fn js_num(ms: f64) -> str {
+    if ms == js_round_i(ms).to_f64() {
+        "${ms.to_i64()}"
+    } else {
+        "${ms}"
+    }
+}
+
+fn plural(ms: f64, ms_abs: f64, n: f64, name: str) -> str {
+    let suffix: str = if ms_abs >= n * 1.5 { "s" } else { "" }
+    "${js_round_i(ms / n)} ${name}${suffix}"
+}
+
+fn fmt_short(ms: f64) -> str {
+    let ms_abs: f64 = if ms < 0.0 { -ms } else { ms }
+    if ms_abs >= ms_y() {
+        "${js_round_i(ms / ms_y())}y"
+    } else if ms_abs >= ms_mo() {
+        "${js_round_i(ms / ms_mo())}mo"
+    } else if ms_abs >= ms_w() {
+        "${js_round_i(ms / ms_w())}w"
+    } else if ms_abs >= ms_d() {
+        "${js_round_i(ms / ms_d())}d"
+    } else if ms_abs >= ms_h() {
+        "${js_round_i(ms / ms_h())}h"
+    } else if ms_abs >= ms_m() {
+        "${js_round_i(ms / ms_m())}m"
+    } else if ms_abs >= ms_s() {
+        "${js_round_i(ms / ms_s())}s"
+    } else {
+        "${js_num(ms)}ms"
+    }
+}
+
+fn fmt_long(ms: f64) -> str {
+    let ms_abs: f64 = if ms < 0.0 { -ms } else { ms }
+    if ms_abs >= ms_y() {
+        plural(ms, ms_abs, ms_y(), "year")
+    } else if ms_abs >= ms_mo() {
+        plural(ms, ms_abs, ms_mo(), "month")
+    } else if ms_abs >= ms_w() {
+        plural(ms, ms_abs, ms_w(), "week")
+    } else if ms_abs >= ms_d() {
+        plural(ms, ms_abs, ms_d(), "day")
+    } else if ms_abs >= ms_h() {
+        plural(ms, ms_abs, ms_h(), "hour")
+    } else if ms_abs >= ms_m() {
+        plural(ms, ms_abs, ms_m(), "minute")
+    } else if ms_abs >= ms_s() {
+        plural(ms, ms_abs, ms_s(), "second")
+    } else {
+        "${js_num(ms)} ms"
+    }
+}
+
+pub fn format(ms: f64, options: Option<Options>) -> str {
+    let long: bool = match options {
+        .Some(o) => (match o.long { .Some(v) => v, .None => false }),
+        .None => false,
+    }
+    if long { fmt_long(ms) } else { fmt_short(ms) }
+}
+
+pub fn parse(str: str) -> f64 fails { PortFault } {
+    let len: u64 = str.len()
+    if len == 0u64 {
+        fail PortFault { message: "Value provided to ms.parse() must be a string with length between 1 and 99. value=\"\"" }
+    }
+    if len > 100u64 {
+        fail PortFault { message: "Value provided to ms.parse() must be a string with length between 1 and 99. value=\"${str}\"" }
+    }
+    let i: u64 = 0u64
+    let negative: bool = str.byte(0u64) == 45u8
+    if negative { i = 1u64 }
+    let digits_start: u64 = i
+    while i < len && str.byte(i) >= 48u8 && str.byte(i) <= 57u8 { i += 1u64 }
+    let int_digits: u64 = i - digits_start
+    let has_dot: bool = false
+    let frac_start: u64 = 0u64
+    if i < len && str.byte(i) == 46u8 {
+        has_dot = true
+        i += 1u64
+        frac_start = i
+        while i < len && str.byte(i) >= 48u8 && str.byte(i) <= 57u8 { i += 1u64 }
+        if i == frac_start { return -1.0 }
+    }
+    if int_digits == 0u64 && !has_dot { return -1.0 }
+    let num_end: u64 = i
+    let n: f64 = if int_digits == 0u64 {
+        let frac: view str = str[frac_start..num_end]
+        let frac_owned: str = frac.to_owned()
+        if negative {
+            std.num.parse_f64("-0.${frac_owned}") ?? -1.0
+        } else {
+            std.num.parse_f64("0.${frac_owned}") ?? -1.0
+        }
+    } else {
+        let text: view str = str[0u64..num_end]
+        let owned: str = text.to_owned()
+        std.num.parse_f64(owned) ?? -1.0
+    }
+    while i < len && str.byte(i) == 32u8 { i += 1u64 }
+    let unit_view: view str = str[i..len]
+    let unit: str = std.text.lower(unit_view.to_owned())
+    let multiplier: f64 = if unit == "" || unit == "ms" || unit == "msec" || unit == "msecs" || unit == "millisecond" || unit == "milliseconds" {
+        1.0
+    } else if unit == "s" || unit == "sec" || unit == "secs" || unit == "second" || unit == "seconds" {
+        ms_s()
+    } else if unit == "m" || unit == "min" || unit == "mins" || unit == "minute" || unit == "minutes" {
+        ms_m()
+    } else if unit == "h" || unit == "hr" || unit == "hrs" || unit == "hour" || unit == "hours" {
+        ms_h()
+    } else if unit == "d" || unit == "day" || unit == "days" {
+        ms_d()
+    } else if unit == "w" || unit == "week" || unit == "weeks" {
+        ms_w()
+    } else if unit == "mo" || unit == "month" || unit == "months" {
+        ms_mo()
+    } else if unit == "y" || unit == "yr" || unit == "yrs" || unit == "year" || unit == "years" {
+        ms_y()
+    } else {
+        return -1.0
+    }
+    n * multiplier
+}

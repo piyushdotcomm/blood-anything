@@ -1,0 +1,71 @@
+{
+  "unit": "src/index.ts",
+  "language": "ts",
+  "package": "ms_port",
+  "functions": [
+    {
+      "name": "parse",
+      "params": [
+        {
+          "name": "str",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "format",
+      "params": [
+        {
+          "name": "ms",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "options",
+          "ty": {
+            "kind": "option",
+            "elem": {
+              "kind": "struct",
+              "name": "Options",
+              "fields": [
+                {
+                  "name": "long",
+                  "ty": {
+                    "kind": "option",
+                    "elem": {
+                      "kind": "bool"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    }
+  ],
+  "unit_sha256": "3de414c5df2f66d815ec1fdb5108c405e57b4c56a1680d239ec8cdecf5d8760f",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 88,
+    "at": 1798668810,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 88,
+    "sha256": "c49431f978d3a168f81dc4d70649b5101d2cc49888a006ffb320a0662689153e"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}
