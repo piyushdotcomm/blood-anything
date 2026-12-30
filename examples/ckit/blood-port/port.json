@@ -1,0 +1,90 @@
+{
+  "unit": "src/textkit.c",
+  "language": "c",
+  "package": "ckit_port",
+  "functions": [
+    {
+      "name": "twice",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "is_blank",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "bool"
+      }
+    },
+    {
+      "name": "text_length",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    }
+  ],
+  "unit_sha256": "79bd1333d4025fa6a1645a1a7780d2cae5148016ccb7db448da9a2aefb32d5f6",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 124,
+    "at": 1798668679,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 124,
+    "sha256": "3d5548e1ede3e0f20487b689e93896e8fdd3a6dfce4e8b183c6c815fccdaa5dd"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}

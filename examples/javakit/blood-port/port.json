@@ -1,0 +1,124 @@
+{
+  "unit": "src/TextKit.java",
+  "language": "java",
+  "package": "javakit_port",
+  "functions": [
+    {
+      "name": "twice",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "countWords",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    },
+    {
+      "name": "doubleAll",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "vec",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    },
+    {
+      "name": "parsePositive",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    }
+  ],
+  "unit_sha256": "459afbda1b5f1813055ceaea9ce988dfd63b3c2f60177339170f1e495d356a6e",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 153,
+    "at": 1798668714,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 153,
+    "sha256": "7e9b72fc3eba12ec29672571b2ad5fe6f51cd3118b2800c1373448bf8f181bca"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}

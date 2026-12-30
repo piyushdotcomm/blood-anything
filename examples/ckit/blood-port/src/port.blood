@@ -1,0 +1,20 @@
+namespace ckit_port
+
+// Port of src/textkit.c. This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+pub fn twice(n: f64) -> f64 {
+    n * 2.0
+}
+
+pub fn clamp(n: f64, lo: f64, hi: f64) -> f64 {
+    if n < lo { lo } else if n > hi { hi } else { n }
+}
+
+pub fn is_blank(text: str) -> bool {
+    text.trim().len() == 0u64
+}
+
+pub fn text_length(text: str) -> i64 {
+    text.len().to_i64()
+}

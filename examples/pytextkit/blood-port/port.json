@@ -1,0 +1,144 @@
+{
+  "unit": "src/textkit.py",
+  "language": "python",
+  "package": "pytextkit_port",
+  "functions": [
+    {
+      "name": "double",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "clamp",
+      "params": [
+        {
+          "name": "n",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "lo",
+          "ty": {
+            "kind": "f64"
+          }
+        },
+        {
+          "name": "hi",
+          "ty": {
+            "kind": "f64"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    },
+    {
+      "name": "slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "count_words",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "i64"
+      }
+    },
+    {
+      "name": "double_all",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "f64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "vec",
+        "elem": {
+          "kind": "f64"
+        }
+      }
+    },
+    {
+      "name": "first_or_none",
+      "params": [
+        {
+          "name": "xs",
+          "ty": {
+            "kind": "vec",
+            "elem": {
+              "kind": "i64"
+            }
+          }
+        }
+      ],
+      "ret": {
+        "kind": "option",
+        "elem": {
+          "kind": "i64"
+        }
+      }
+    },
+    {
+      "name": "parse_positive",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    }
+  ],
+  "unit_sha256": "8905fdc7380e33906ffab4d125b61b3ac92fbc28ac69e5891d97dc20dfb8bd4c",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 159,
+    "at": 1798670222,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 159,
+    "sha256": "8e4c70a41a0079681bffacbca6619ccf7146e67dac39aafeed7e0340eaea1663"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}
