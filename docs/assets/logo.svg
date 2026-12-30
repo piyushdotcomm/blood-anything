@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" role="img" aria-label="blood-anything">
+  <title>blood-anything</title>
+  <path fill="#dc1f3a" d="M60 8 C 48 30, 24 52, 24 80 A 36 36 0 0 0 96 80 C 96 52, 72 30, 60 8 Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M42 80 H78 M67 69 L79 80 L67 91"/>
+  <text x="124" y="84" fill="#dc1f3a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="58" font-weight="700" letter-spacing="-1.5">blood-anything</text>
+</svg>
