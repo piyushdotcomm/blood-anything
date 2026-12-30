@@ -1,0 +1,13 @@
+/target
+/.blood-anything
+*.part
+
+__pycache__/
+examples/*/.blood-anything/
+
+benchmarks/bin/
+benchmarks/csharp/obj/
+benchmarks/csharp/bin/
+
+examples/apptext/blood-app/bin/
+examples/apptext/.blood-anything/

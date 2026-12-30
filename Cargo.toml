@@ -1,0 +1,23 @@
+[package]
+name = "blood-anything"
+version = "0.1.0"
+edition = "2024"
+description = "Port code to Blood with your coding agent, and prove the port still behaves the same."
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: recorded floats must survive parsing bit for bit; default
+# parsing can land one ulp off.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+regex = "1"
+sha2 = "0.10"
+tar = "0.4"
+ureq = { version = "2", features = ["json"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[lints.rust]
+unsafe_code = "forbid"
