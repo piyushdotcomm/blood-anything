@@ -1,0 +1,13 @@
+{
+  "name": "005-slugify-emoji",
+  "args": [
+    "slugify",
+    "  Café  🚀  Straße "
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 0,
+  "stdout": "café-🚀-straße\n",
+  "stderr": "",
+  "source": "inputs:5"
+}

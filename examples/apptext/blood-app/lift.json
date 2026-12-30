@@ -1,0 +1,12 @@
+{
+  "at": 1798668380,
+  "blood_version": "0.0.28",
+  "cases": 9,
+  "fallback": 0,
+  "hidden": [
+    "cli.mjs"
+  ],
+  "units": [
+    "apptext"
+  ]
+}

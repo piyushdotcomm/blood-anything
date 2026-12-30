@@ -1,0 +1,12 @@
+{
+  "name": "009-version",
+  "args": [
+    "--version"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 0,
+  "stdout": "textcli 0.1.0\n",
+  "stderr": "",
+  "source": "docs:README.md:10"
+}

@@ -1,0 +1,21 @@
+namespace apptext_port
+
+// Port of src/textlib.js. This file is yours to edit.
+// src/replay.blood is generated from cases.jsonl; do not edit it.
+
+pub fn slugify(text: str) -> str {
+    let lower: str = std.text.lower(text.trim())
+    let parts: Vec<str> = lower.split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    std.text.join(kept, "-")
+}
+
+pub fn countWords(text: str) -> f64 {
+    let trimmed: str = text.trim()
+    if trimmed.len() == 0u64 {
+        return 0.0
+    }
+    let parts: Vec<str> = trimmed.split(" ")
+    let kept: Vec<str> = parts.filter { word => word.len() > 0u64 }
+    kept.len().to_f64()
+}

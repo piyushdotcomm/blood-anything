@@ -1,0 +1,12 @@
+{
+  "name": "001-slugify-no-text",
+  "args": [
+    "slugify"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 2,
+  "stdout": "",
+  "stderr": "usage: textcli slugify <text>\n",
+  "source": "inputs:1"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "007-slugify-mixed-case-text",
+  "args": [
+    "slugify",
+    "  Mixed CASE  text "
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 0,
+  "stdout": "mixed-case-text\n",
+  "stderr": "",
+  "source": "docs:README.md:8"
+}

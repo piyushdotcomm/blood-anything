@@ -1,0 +1,15 @@
+{
+  "name": "008-count-one",
+  "args": [
+    "count",
+    "one",
+    "two",
+    "three"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 0,
+  "stdout": "3\n",
+  "stderr": "",
+  "source": "docs:README.md:9"
+}

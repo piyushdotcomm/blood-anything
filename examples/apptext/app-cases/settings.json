@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "apptext",
+  "run": [
+    "node",
+    "cli.mjs"
+  ],
+  "timeout_secs": 30,
+  "fresh": [],
+  "normalizers": [],
+  "recorded": [
+    "001-slugify-no-text",
+    "002-count-no-text",
+    "003-unknown-command",
+    "004-no-arguments",
+    "005-slugify-emoji",
+    "006-slugify-hello",
+    "007-slugify-mixed-case-text",
+    "008-count-one",
+    "009-version"
+  ]
+}

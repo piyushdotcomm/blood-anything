@@ -1,0 +1,10 @@
+{
+  "name": "004-no-arguments",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "exit": 2,
+  "stdout": "",
+  "stderr": "usage: textcli <slugify|count> <text>\n",
+  "source": "inputs:4"
+}

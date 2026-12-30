@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "command": "slugify",
+      "unit": "apptext",
+      "unit_dir": ".",
+      "root_mode": false
+    },
+    {
+      "command": "count",
+      "unit": "apptext",
+      "unit_dir": ".",
+      "root_mode": false
+    },
+    {
+      "command": "apptext",
+      "unit": "apptext",
+      "unit_dir": ".",
+      "root_mode": true
+    }
+  ]
+}

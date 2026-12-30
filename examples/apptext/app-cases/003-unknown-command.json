@@ -1,0 +1,13 @@
+{
+  "name": "003-unknown-command",
+  "args": [
+    "frobnicate",
+    "x"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 2,
+  "stdout": "",
+  "stderr": "usage: textcli <slugify|count> <text>\n",
+  "source": "inputs:3"
+}

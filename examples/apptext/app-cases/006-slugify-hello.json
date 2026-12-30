@@ -1,0 +1,14 @@
+{
+  "name": "006-slugify-hello",
+  "args": [
+    "slugify",
+    "Hello",
+    "World"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 0,
+  "stdout": "hello-world\n",
+  "stderr": "",
+  "source": "docs:README.md:7"
+}

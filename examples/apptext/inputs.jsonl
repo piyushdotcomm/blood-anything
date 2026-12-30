@@ -1,0 +1,5 @@
+{"name": "slugify-no-text", "args": ["slugify"]}
+{"name": "count-no-text", "args": ["count"]}
+{"name": "unknown-command", "args": ["frobnicate", "x"]}
+{"name": "no-arguments", "args": []}
+{"name": "slugify-emoji", "args": ["slugify", "  Café  🚀  Straße "]}

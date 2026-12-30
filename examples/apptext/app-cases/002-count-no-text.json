@@ -1,0 +1,12 @@
+{
+  "name": "002-count-no-text",
+  "args": [
+    "count"
+  ],
+  "stdin": "",
+  "env": {},
+  "exit": 2,
+  "stdout": "",
+  "stderr": "usage: textcli count <text>\n",
+  "source": "inputs:2"
+}

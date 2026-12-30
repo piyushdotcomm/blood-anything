@@ -1,0 +1,50 @@
+{
+  "unit": "src/textlib.js",
+  "language": "ts",
+  "package": "apptext_port",
+  "functions": [
+    {
+      "name": "slugify",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "str"
+      }
+    },
+    {
+      "name": "countWords",
+      "params": [
+        {
+          "name": "text",
+          "ty": {
+            "kind": "str"
+          }
+        }
+      ],
+      "ret": {
+        "kind": "f64"
+      }
+    }
+  ],
+  "unit_sha256": "1da1b27a06a724a838542773b5cc7a0647b5d6472a2c79dafaa37fcb9b74ab84",
+  "verified": {
+    "blood_version": "0.0.28",
+    "cases": 46,
+    "at": 1798668675,
+    "waived": 0
+  },
+  "recorded": {
+    "cases": 46,
+    "sha256": "6cd5aeeac6e5b8ae0601503f5447afc94ff978206c54ddac9ab67b4e57f6a8b5"
+  },
+  "baseline": {
+    "port_tests": 0,
+    "port_asserts": 0
+  }
+}
