@@ -1,0 +1,64 @@
+namespace bench_blood
+
+// One program, four modes: hello | int | float | string.
+// Workloads are identical across every language in benchmarks/.
+
+fn int_loop() -> i64 {
+    let i: i64 = 0i64
+    let acc: i64 = 0i64
+    while i < 50000000i64 {
+        acc = (acc * 31i64 + i) % 1000000007i64
+        i += 1i64
+    }
+    acc
+}
+
+fn float_loop() -> i64 {
+    let i: i64 = 0i64
+    let sum: f64 = 0.0
+    while i < 100000000i64 {
+        let denom: f64 = (2i64 * i + 1i64).to_f64()
+        if i % 2i64 == 0i64 {
+            sum += 1.0 / denom
+        } else {
+            sum -= 1.0 / denom
+        }
+        i += 1i64
+    }
+    (sum * 1000000.0).to_i64()
+}
+
+fn string_scan() -> i64 {
+    let pattern: str = "the quick brown fox jumps over the lazy dog. "
+    let text: str = std.text.repeat(pattern, 23302u64)
+    let len: u64 = text.len()
+    let pass: i64 = 0i64
+    let count: i64 = 0i64
+    while pass < 50i64 {
+        let i: u64 = 0u64
+        while i < len {
+            if text.byte(i) == 101u8 {
+                count += 1i64
+            }
+            i += 1u64
+        }
+        pass += 1i64
+    }
+    count
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args: Vec<str> = std.os.args()
+    if args.len() > 0u64 && args[0] == "int" {
+        let v: i64 = int_loop()
+        std.sys.Stdio.write_out("${v}\n")?
+    } else if args.len() > 0u64 && args[0] == "float" {
+        let v: i64 = float_loop()
+        std.sys.Stdio.write_out("${v}\n")?
+    } else if args.len() > 0u64 && args[0] == "string" {
+        let v: i64 = string_scan()
+        std.sys.Stdio.write_out("${v}\n")?
+    } else {
+        std.sys.Stdio.write_out("hello\n")?
+    }
+}
