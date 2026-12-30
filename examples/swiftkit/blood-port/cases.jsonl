@@ -1,0 +1,153 @@
+{"id":1,"fn":"twice","args":[0],"outcome":{"ok":0.0}}
+{"id":2,"fn":"twice","args":[1],"outcome":{"ok":2.0}}
+{"id":3,"fn":"twice","args":[-1],"outcome":{"ok":-2.0}}
+{"id":4,"fn":"twice","args":[2],"outcome":{"ok":4.0}}
+{"id":5,"fn":"twice","args":[3],"outcome":{"ok":6.0}}
+{"id":6,"fn":"twice","args":[7],"outcome":{"ok":14.0}}
+{"id":7,"fn":"twice","args":[10],"outcome":{"ok":20.0}}
+{"id":8,"fn":"twice","args":[-4],"outcome":{"ok":-8.0}}
+{"id":9,"fn":"twice","args":[0.5],"outcome":{"ok":1.0}}
+{"id":10,"fn":"twice","args":[-1.5],"outcome":{"ok":-3.0}}
+{"id":11,"fn":"twice","args":[2.25],"outcome":{"ok":4.5}}
+{"id":12,"fn":"twice","args":[100],"outcome":{"ok":200.0}}
+{"id":13,"fn":"twice","args":[1000],"outcome":{"ok":2000.0}}
+{"id":14,"fn":"twice","args":[-0.25],"outcome":{"ok":-0.5}}
+{"id":15,"fn":"clamp","args":[0,0,0],"outcome":{"ok":0.0}}
+{"id":16,"fn":"clamp","args":[0,2,0],"outcome":{"ok":2.0}}
+{"id":17,"fn":"clamp","args":[0,10,1],"outcome":{"ok":10.0}}
+{"id":18,"fn":"clamp","args":[0,-1.5,-1],"outcome":{"ok":-1.0}}
+{"id":19,"fn":"clamp","args":[0,1000,2],"outcome":{"ok":1000.0}}
+{"id":20,"fn":"clamp","args":[1,1,3],"outcome":{"ok":1.0}}
+{"id":21,"fn":"clamp","args":[1,3,7],"outcome":{"ok":3.0}}
+{"id":22,"fn":"clamp","args":[1,-4,10],"outcome":{"ok":1.0}}
+{"id":23,"fn":"clamp","args":[1,2.25,-4],"outcome":{"ok":2.25}}
+{"id":24,"fn":"clamp","args":[1,-0.25,-4],"outcome":{"ok":-4.0}}
+{"id":25,"fn":"clamp","args":[-1,-1,0.5],"outcome":{"ok":-1.0}}
+{"id":26,"fn":"clamp","args":[-1,7,-1.5],"outcome":{"ok":7.0}}
+{"id":27,"fn":"clamp","args":[-1,0.5,2.25],"outcome":{"ok":0.5}}
+{"id":28,"fn":"clamp","args":[-1,100,100],"outcome":{"ok":100.0}}
+{"id":29,"fn":"clamp","args":[2,0,1000],"outcome":{"ok":2.0}}
+{"id":30,"fn":"clamp","args":[2,2,-0.25],"outcome":{"ok":-0.25}}
+{"id":31,"fn":"clamp","args":[2,-4,0],"outcome":{"ok":0.0}}
+{"id":32,"fn":"clamp","args":[2,2.25,0],"outcome":{"ok":2.25}}
+{"id":33,"fn":"clamp","args":[2,-0.25,1],"outcome":{"ok":1.0}}
+{"id":34,"fn":"clamp","args":[3,-1,-1],"outcome":{"ok":-1.0}}
+{"id":35,"fn":"clamp","args":[3,7,2],"outcome":{"ok":7.0}}
+{"id":36,"fn":"clamp","args":[3,0.5,3],"outcome":{"ok":3.0}}
+{"id":37,"fn":"clamp","args":[3,100,7],"outcome":{"ok":100.0}}
+{"id":38,"fn":"clamp","args":[7,0,10],"outcome":{"ok":7.0}}
+{"id":39,"fn":"clamp","args":[7,2,-4],"outcome":{"ok":-4.0}}
+{"id":40,"fn":"clamp","args":[7,10,-4],"outcome":{"ok":10.0}}
+{"id":41,"fn":"clamp","args":[7,-1.5,0.5],"outcome":{"ok":0.5}}
+{"id":42,"fn":"clamp","args":[7,1000,-1.5],"outcome":{"ok":1000.0}}
+{"id":43,"fn":"clamp","args":[10,1,2.25],"outcome":{"ok":2.25}}
+{"id":44,"fn":"clamp","args":[10,3,100],"outcome":{"ok":10.0}}
+{"id":45,"fn":"clamp","args":[10,-4,1000],"outcome":{"ok":10.0}}
+{"id":46,"fn":"clamp","args":[10,2.25,-0.25],"outcome":{"ok":-0.25}}
+{"id":47,"fn":"clamp","args":[-4,0,0],"outcome":{"ok":0.0}}
+{"id":48,"fn":"clamp","args":[-4,2,0],"outcome":{"ok":2.0}}
+{"id":49,"fn":"clamp","args":[-4,10,1],"outcome":{"ok":10.0}}
+{"id":50,"fn":"clamp","args":[-4,-1.5,-1],"outcome":{"ok":-1.5}}
+{"id":51,"fn":"clamp","args":[-4,1000,2],"outcome":{"ok":1000.0}}
+{"id":52,"fn":"clamp","args":[0.5,1,3],"outcome":{"ok":1.0}}
+{"id":53,"fn":"clamp","args":[0.5,3,7],"outcome":{"ok":3.0}}
+{"id":54,"fn":"clamp","args":[0.5,-4,10],"outcome":{"ok":0.5}}
+{"id":55,"fn":"clamp","args":[0.5,2.25,-4],"outcome":{"ok":2.25}}
+{"id":56,"fn":"clamp","args":[0.5,-0.25,-4],"outcome":{"ok":-4.0}}
+{"id":57,"fn":"clamp","args":[-1.5,-1,0.5],"outcome":{"ok":-1.0}}
+{"id":58,"fn":"clamp","args":[-1.5,7,-1.5],"outcome":{"ok":7.0}}
+{"id":59,"fn":"clamp","args":[-1.5,0.5,2.25],"outcome":{"ok":0.5}}
+{"id":60,"fn":"clamp","args":[-1.5,100,100],"outcome":{"ok":100.0}}
+{"id":61,"fn":"clamp","args":[2.25,0,1000],"outcome":{"ok":2.25}}
+{"id":62,"fn":"clamp","args":[2.25,2,-0.25],"outcome":{"ok":-0.25}}
+{"id":63,"fn":"clamp","args":[2.25,-4,0],"outcome":{"ok":0.0}}
+{"id":64,"fn":"clamp","args":[2.25,2.25,0],"outcome":{"ok":0.0}}
+{"id":65,"fn":"clamp","args":[2.25,-0.25,1],"outcome":{"ok":1.0}}
+{"id":66,"fn":"clamp","args":[100,-1,-1],"outcome":{"ok":-1.0}}
+{"id":67,"fn":"clamp","args":[100,7,2],"outcome":{"ok":2.0}}
+{"id":68,"fn":"clamp","args":[100,0.5,3],"outcome":{"ok":3.0}}
+{"id":69,"fn":"clamp","args":[100,100,7],"outcome":{"ok":7.0}}
+{"id":70,"fn":"clamp","args":[1000,0,10],"outcome":{"ok":10.0}}
+{"id":71,"fn":"clamp","args":[1000,2,-4],"outcome":{"ok":-4.0}}
+{"id":72,"fn":"clamp","args":[1000,10,-4],"outcome":{"ok":-4.0}}
+{"id":73,"fn":"clamp","args":[1000,-1.5,0.5],"outcome":{"ok":0.5}}
+{"id":74,"fn":"clamp","args":[1000,1000,-1.5],"outcome":{"ok":-1.5}}
+{"id":75,"fn":"clamp","args":[-0.25,1,2.25],"outcome":{"ok":1.0}}
+{"id":76,"fn":"clamp","args":[-0.25,3,100],"outcome":{"ok":3.0}}
+{"id":77,"fn":"clamp","args":[-0.25,-4,1000],"outcome":{"ok":-0.25}}
+{"id":78,"fn":"clamp","args":[-0.25,2.25,-0.25],"outcome":{"ok":2.25}}
+{"id":79,"fn":"slugify","args":[""],"outcome":{"ok":""}}
+{"id":80,"fn":"slugify","args":["a"],"outcome":{"ok":"a"}}
+{"id":81,"fn":"slugify","args":["hello"],"outcome":{"ok":"hello"}}
+{"id":82,"fn":"slugify","args":["Hello World"],"outcome":{"ok":"hello-world"}}
+{"id":83,"fn":"slugify","args":["  padded  "],"outcome":{"ok":"padded"}}
+{"id":84,"fn":"slugify","args":["a_b-c"],"outcome":{"ok":"a_b-c"}}
+{"id":85,"fn":"slugify","args":["MiXeD 123"],"outcome":{"ok":"mixed-123"}}
+{"id":86,"fn":"slugify","args":["café"],"outcome":{"ok":"café"}}
+{"id":87,"fn":"slugify","args":["one two three"],"outcome":{"ok":"one-two-three"}}
+{"id":88,"fn":"slugify","args":["---"],"outcome":{"ok":"---"}}
+{"id":89,"fn":"slugify","args":["Mixed CASE  test"],"outcome":{"ok":"mixed-case-test"}}
+{"id":90,"fn":"slugify","args":["quote \" $dollar"],"outcome":{"ok":"quote-\"-$dollar"}}
+{"id":91,"fn":"slugify","args":["42"],"outcome":{"ok":"42"}}
+{"id":92,"fn":"slugify","args":["0"],"outcome":{"ok":"0"}}
+{"id":93,"fn":"slugify","args":["-2.5"],"outcome":{"ok":"-2.5"}}
+{"id":94,"fn":"slugify","args":[" 3.5 "],"outcome":{"ok":"3.5"}}
+{"id":95,"fn":"slugify","args":["line\nbreak"],"outcome":{"ok":"line\nbreak"}}
+{"id":96,"fn":"slugify","args":["tab\there"],"outcome":{"ok":"tab\there"}}
+{"id":97,"fn":"slugify","args":["back\\slash"],"outcome":{"ok":"back\\slash"}}
+{"id":98,"fn":"slugify","args":["emoji 🚀 test"],"outcome":{"ok":"emoji-🚀-test"}}
+{"id":99,"fn":"slugify","args":["price $5 ${total}"],"outcome":{"ok":"price-$5-${total}"}}
+{"id":100,"fn":"slugify","args":["CAFÉ"],"outcome":{"ok":"café"}}
+{"id":101,"fn":"slugify","args":["ÜBER Straße"],"outcome":{"ok":"über-straße"}}
+{"id":102,"fn":"count_words","args":[""],"outcome":{"ok":0}}
+{"id":103,"fn":"count_words","args":["a"],"outcome":{"ok":1}}
+{"id":104,"fn":"count_words","args":["hello"],"outcome":{"ok":1}}
+{"id":105,"fn":"count_words","args":["Hello World"],"outcome":{"ok":2}}
+{"id":106,"fn":"count_words","args":["  padded  "],"outcome":{"ok":1}}
+{"id":107,"fn":"count_words","args":["a_b-c"],"outcome":{"ok":1}}
+{"id":108,"fn":"count_words","args":["MiXeD 123"],"outcome":{"ok":2}}
+{"id":109,"fn":"count_words","args":["café"],"outcome":{"ok":1}}
+{"id":110,"fn":"count_words","args":["one two three"],"outcome":{"ok":3}}
+{"id":111,"fn":"count_words","args":["---"],"outcome":{"ok":1}}
+{"id":112,"fn":"count_words","args":["Mixed CASE  test"],"outcome":{"ok":3}}
+{"id":113,"fn":"count_words","args":["quote \" $dollar"],"outcome":{"ok":3}}
+{"id":114,"fn":"count_words","args":["42"],"outcome":{"ok":1}}
+{"id":115,"fn":"count_words","args":["0"],"outcome":{"ok":1}}
+{"id":116,"fn":"count_words","args":["-2.5"],"outcome":{"ok":1}}
+{"id":117,"fn":"count_words","args":[" 3.5 "],"outcome":{"ok":1}}
+{"id":118,"fn":"count_words","args":["line\nbreak"],"outcome":{"ok":1}}
+{"id":119,"fn":"count_words","args":["tab\there"],"outcome":{"ok":1}}
+{"id":120,"fn":"count_words","args":["back\\slash"],"outcome":{"ok":1}}
+{"id":121,"fn":"count_words","args":["emoji 🚀 test"],"outcome":{"ok":3}}
+{"id":122,"fn":"count_words","args":["price $5 ${total}"],"outcome":{"ok":3}}
+{"id":123,"fn":"count_words","args":["CAFÉ"],"outcome":{"ok":1}}
+{"id":124,"fn":"count_words","args":["ÜBER Straße"],"outcome":{"ok":2}}
+{"id":125,"fn":"double_all","args":[[]],"outcome":{"ok":[]}}
+{"id":126,"fn":"double_all","args":[[0]],"outcome":{"ok":[0.0]}}
+{"id":127,"fn":"double_all","args":[[1]],"outcome":{"ok":[2.0]}}
+{"id":128,"fn":"double_all","args":[[0,1]],"outcome":{"ok":[0.0,2.0]}}
+{"id":129,"fn":"double_all","args":[[0,0]],"outcome":{"ok":[0.0,0.0]}}
+{"id":130,"fn":"double_all","args":[[-1,3,0]],"outcome":{"ok":[-2.0,6.0,0.0]}}
+{"id":131,"fn":"parse_positive","args":[""],"outcome":{"throw":"empty input"}}
+{"id":132,"fn":"parse_positive","args":["a"],"outcome":{"throw":"not a positive number"}}
+{"id":133,"fn":"parse_positive","args":["hello"],"outcome":{"throw":"not a positive number"}}
+{"id":134,"fn":"parse_positive","args":["Hello World"],"outcome":{"throw":"not a positive number"}}
+{"id":135,"fn":"parse_positive","args":["  padded  "],"outcome":{"throw":"not a positive number"}}
+{"id":136,"fn":"parse_positive","args":["a_b-c"],"outcome":{"throw":"not a positive number"}}
+{"id":137,"fn":"parse_positive","args":["MiXeD 123"],"outcome":{"throw":"not a positive number"}}
+{"id":138,"fn":"parse_positive","args":["café"],"outcome":{"throw":"not a positive number"}}
+{"id":139,"fn":"parse_positive","args":["one two three"],"outcome":{"throw":"not a positive number"}}
+{"id":140,"fn":"parse_positive","args":["---"],"outcome":{"throw":"not a positive number"}}
+{"id":141,"fn":"parse_positive","args":["Mixed CASE  test"],"outcome":{"throw":"not a positive number"}}
+{"id":142,"fn":"parse_positive","args":["quote \" $dollar"],"outcome":{"throw":"not a positive number"}}
+{"id":143,"fn":"parse_positive","args":["42"],"outcome":{"ok":42.0}}
+{"id":144,"fn":"parse_positive","args":["0"],"outcome":{"throw":"not a positive number"}}
+{"id":145,"fn":"parse_positive","args":["-2.5"],"outcome":{"throw":"not a positive number"}}
+{"id":146,"fn":"parse_positive","args":[" 3.5 "],"outcome":{"ok":3.5}}
+{"id":147,"fn":"parse_positive","args":["line\nbreak"],"outcome":{"throw":"not a positive number"}}
+{"id":148,"fn":"parse_positive","args":["tab\there"],"outcome":{"throw":"not a positive number"}}
+{"id":149,"fn":"parse_positive","args":["back\\slash"],"outcome":{"throw":"not a positive number"}}
+{"id":150,"fn":"parse_positive","args":["emoji 🚀 test"],"outcome":{"throw":"not a positive number"}}
+{"id":151,"fn":"parse_positive","args":["price $5 ${total}"],"outcome":{"throw":"not a positive number"}}
+{"id":152,"fn":"parse_positive","args":["CAFÉ"],"outcome":{"throw":"not a positive number"}}
+{"id":153,"fn":"parse_positive","args":["ÜBER Straße"],"outcome":{"throw":"not a positive number"}}
