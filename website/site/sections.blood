@@ -248,24 +248,50 @@ fn draw_benchmarks(mut v: web.View<()>, u: Urls) {
     }
 }
 
-fn draw_start(mut v: web.View<()>, u: Urls) {
+fn draw_start(mut v: web.View<()>, u: Urls, three_url: str) {
     let cmd = "git clone https://github.com/piyushdotcomm/blood-anything\ncd blood-anything\ncargo build --release\n./target/release/blood-anything update"
     v.section(class: "band band--start", id: "start") { v =>
         v.div(class: "container start") { v =>
-            v.h2(class: "start__title") { v => v.text("Start with one file.") }
-            v.p(class: "start__copy") { v =>
-                v.text("Clone the repo, build the CLI, and point it at a file. Or read the guide and lift a whole CLI to Blood.")
-            }
-            v.div(class: "term term--wide") { v =>
-                v.div(class: "term__bar") { v =>
-                    v.code(class: "term__cmd") { v => v.text("terminal") }
-                    copy_button(mut v, cmd.clone(), "copied")
+            v.div(class: "start__grid") { v =>
+                v.div(class: "start__body") { v =>
+                    v.h2(class: "start__title") { v => v.text("Start with one file.") }
+                    v.p(class: "start__copy") { v =>
+                        v.text("Clone the repo, build the CLI, and point it at a file. Or read the guide and lift a whole CLI to Blood.")
+                    }
+                    v.div(class: "term term--wide") { v =>
+                        v.div(class: "term__bar") { v =>
+                            v.code(class: "term__cmd") { v => v.text("terminal") }
+                            copy_button(mut v, cmd.clone(), "copied")
+                        }
+                        v.pre(class: "term__body") { v => v.text(cmd.clone()) }
+                    }
+                    v.div(class: "hero__actions") { v =>
+                        v.link(u.guide.clone(), class: "btn btn--primary") { v => v.text("Read the guide") }
+                        v.link(u.github.clone(), class: "btn btn--ghost") { v => v.text("Source on GitHub") }
+                    }
                 }
-                v.pre(class: "term__body") { v => v.text(cmd.clone()) }
-            }
-            v.div(class: "hero__actions") { v =>
-                v.link(u.guide.clone(), class: "btn btn--primary") { v => v.text("Read the guide") }
-                v.link(u.github.clone(), class: "btn btn--ghost") { v => v.text("Source on GitHub") }
+                v.div(class: "start__object") { v =>
+                    v.attr("data-three-src", three_url.clone())
+                    v.div(class: "drop") { v =>
+                        v.div(class: "drop__stage") { v =>
+                            v.el("canvas", class: "drop__canvas", role: "img", label: "A crimson drop held inside two precessing gimbal rings") { v =>
+                                v.attr("data-object", "drop")
+                            }
+                            v.span(class: "drop__fallback") { v => v.text("3D view unavailable") }
+                        }
+                        v.div(class: "drop__foot") { v =>
+                            v.p(class: "drop__caption") { v =>
+                                v.text("Hover to tilt the gimbal. Click the drop or press spin to set the rings going.")
+                            }
+                            v.el("button", class: "turn") { v =>
+                                v.attr("type", "button")
+                                v.attr("data-spin", "drop")
+                                v.attr("aria-label", "Spin the drop")
+                                v.text("spin")
+                            }
+                        }
+                    }
+                }
             }
         }
     }

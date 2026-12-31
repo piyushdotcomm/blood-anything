@@ -66,6 +66,8 @@ fn run_build() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoErr
     let css_text = web.build.rewrite_css_urls(css_raw, "/fonts/", "/blood-anything/fonts/")
     let css_url = site.add_asset_bytes("styles.css", std.bytes.of_str(css_text))
     let wasm_url = site.add_asset("gate.wasm", "islands/gate/gate.wasm")?
+    let three_url = site.add_asset("three.module.min.js", "vendor/three.module.min.js")?
+    let scene_url = site.add_asset("instruments.js", "site/scripts/instruments.js")?
 
     let u = Urls {
         home: site.url("/"),
@@ -95,7 +97,7 @@ fn run_build() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoErr
     )
     home_head.preload = wasm_url.clone()
     site.add_page("/", home_head) { v =>
-        draw_home(mut v, u, wasm_url.clone())
+        draw_home(mut v, u, wasm_url.clone(), three_url.clone(), scene_url.clone())
     }
 
     add_guide_pages(mut site, u, css_url.clone())?

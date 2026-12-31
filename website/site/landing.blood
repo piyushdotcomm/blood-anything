@@ -396,19 +396,102 @@ fn draw_waivers(mut v: web.View<()>, u: Urls) {
     }
 }
 
-fn draw_home(mut v: web.View<()>, u: Urls, wasm_url: str) {
+fn instrument_card(
+    mut v: web.View<()>,
+    key: str,
+    canvas_label: str,
+    aria_turn: str,
+    name: str,
+    copy: str,
+    fact: str,
+) {
+    v.el("article", class: "instrument") { v =>
+        v.attr("data-instrument", key.clone())
+        v.div(class: "instrument__stage") { v =>
+            v.el("canvas", class: "instrument__canvas", role: "img", label: canvas_label) { v =>
+                v.attr("data-object", key.clone())
+            }
+            v.span(class: "instrument__angle") { v =>
+                v.attr("aria-hidden", "true")
+                v.text("0°")
+            }
+            v.span(class: "instrument__fallback") { v => v.text("3D view unavailable") }
+        }
+        v.div(class: "instrument__head") { v =>
+            v.h3(class: "instrument__name") { v => v.text(name.clone()) }
+            v.el("button", class: "turn") { v =>
+                v.attr("type", "button")
+                v.attr("data-turn", key.clone())
+                v.attr("aria-label", aria_turn.clone())
+                v.text("turn")
+            }
+        }
+        v.p(class: "instrument__copy") { v => v.text(copy) }
+        v.p(class: "instrument__fact") { v => v.text(fact) }
+    }
+}
+
+fn draw_instruments(mut v: web.View<()>, three_url: str) {
+    v.el("section", class: "band band--shelf", id: "instruments", label: "Proof instruments") { v =>
+        v.div(class: "container") { v =>
+            v.div(class: "shelf__head") { v =>
+                v.h2(class: "shelf__title") { v => v.text("The loop in three objects.") }
+                v.p(class: "shelf__deck") { v =>
+                    v.text("Record the behavior, gate the port, lift the fallback away. Move your pointer across a card to turn its instrument in the light, or press turn.")
+                }
+            }
+            v.div(class: "shelf") { v =>
+                v.attr("data-three-src", three_url.clone())
+                instrument_card(
+                    mut v,
+                    "spool",
+                    "A machined steel reel wound with crimson ribbon between two knurled flanges",
+                    "Turn the recorder",
+                    "Recorder",
+                    "Runs the original and records every output, its digest and a seal, so a port starts from facts instead of guesses.",
+                    "textkit · 233 cases, 10 functions",
+                )
+                instrument_card(
+                    mut v,
+                    "die",
+                    "A knurled gunmetal proof die with a crimson enamel face and a raised bone arrow",
+                    "Turn the proof die",
+                    "Proof die",
+                    "Replays every recorded case and fresh held-out inputs, then checks the compiler, lint, literals and purity.",
+                    "11 checks · 36/36 held-out, seed 23",
+                )
+                instrument_card(
+                    mut v,
+                    "door",
+                    "A steel front door frame with a crimson door swung open on its hinges",
+                    "Turn the front door",
+                    "Front door",
+                    "Routes each CLI command to a gated Blood unit, then lifts the fallback away and replays with the original hidden.",
+                    "apptext · 9/9 cases at 0% fallback",
+                )
+            }
+        }
+    }
+}
+
+fn draw_home(mut v: web.View<()>, u: Urls, wasm_url: str, three_url: str, scene_url: str) {
     ink_filter(mut v)
     v.link("#main", class: "skip-link") { v => v.text("Skip to content") }
     site_header(mut v, u)
     v.main(id: "main") { v =>
         hero(mut v, u, wasm_url)
+        draw_instruments(mut v, three_url.clone())
         draw_loop(mut v, u)
         draw_fault_lab(mut v, u)
         draw_waivers(mut v, u)
         draw_apps(mut v, u)
         draw_languages(mut v, u)
         draw_benchmarks(mut v, u)
-        draw_start(mut v, u)
+        draw_start(mut v, u, three_url.clone())
     }
     site_footer(mut v, u)
+    v.el("script") { v =>
+        v.attr("type", "module")
+        v.attr("src", scene_url.clone())
+    }
 }
