@@ -1,0 +1,272 @@
+/// Landing sections 04 to 06 and the closing start band.
+namespace site
+
+fn term_block(mut v: web.View<()>, cmd: str, body: str, copy: str) {
+    v.div(class: "term") { v =>
+        v.div(class: "term__bar") { v =>
+            v.code(class: "term__cmd") { v => v.text(cmd.clone()) }
+            copy_button(mut v, copy.clone(), "copied")
+        }
+        v.pre(class: "term__body") { v => v.text(body.clone()) }
+    }
+}
+
+fn fallback_meter(mut v: web.View<()>, pct: i64, value: str, note: str) {
+    v.div(class: "meter") { v =>
+        v.div(class: "meter__head") { v =>
+            v.span(class: "meter__label") { v => v.text("fallback rate") }
+            v.span(class: "meter__value") { v => v.text(value.clone()) }
+        }
+        v.div(class: "meter__track") { v =>
+            if pct > 0i64 {
+                v.span(class: "meter__fill") { v => v.attr("style", "width: ${pct}%") }
+            }
+        }
+        v.p(class: "meter__note") { v => v.text(note.clone()) }
+    }
+}
+
+fn draw_apps(mut v: web.View<()>, u: Urls) {
+    v.section(class: "band", id: "apps") { v =>
+        v.div(class: "container band__grid") { v =>
+            rail(
+                mut v,
+                "04",
+                "Lift a whole CLI",
+                "Record a CLI from the outside, route commands to gated Blood units through a generated front door, and remove the fallback only when nothing falls back. The lift replays on a copy with the original’s files hidden first.",
+                u.guide_apps.clone(),
+                "Read the whole apps guide",
+            )
+            v.div(class: "band__body") { v =>
+                v.div(class: "tabs", role: "tablist", label: "Whole app steps") { v =>
+                    tab_button(mut v, "apps", "record", true, "record")
+                    tab_button(mut v, "apps", "door", false, "front door")
+                    tab_button(mut v, "apps", "wire", false, "wire + glue")
+                    tab_button(mut v, "apps", "lift", false, "lift")
+                }
+                v.div(class: "tabpanel", role: "tabpanel") { v =>
+                    v.attr("data-bw-panel-group", "apps")
+                    v.attr("data-bw-panel-id", "record")
+                    term_block(
+                        mut v,
+                        "$ blood-anything app record . --inputs inputs.jsonl -- node cli.mjs",
+                        "recorded 9 app case(s) (5 from --inputs, 4 from docs)\n  006-slugify-hello (docs:README.md:7): exit 0\nnext: `blood-anything app replay .` (the original must pass 100%), then `blood-anything app front-door .`",
+                        "blood-anything app record . --inputs inputs.jsonl -- node cli.mjs",
+                    )
+                    v.p(class: "aside-note") { v =>
+                        v.text("Cases come from `$ …` lines in the docs and --inputs rows. Each case runs twice; anything that differs becomes a wildcard.")
+                    }
+                }
+                v.div(class: "tabpanel", role: "tabpanel", hidden: true) { v =>
+                    v.attr("data-bw-panel-group", "apps")
+                    v.attr("data-bw-panel-id", "door")
+                    term_block(
+                        mut v,
+                        "$ blood-anything app front-door .",
+                        "replay: 9/9 case(s) passed (blood-app front door (Blood 0.0.28))\n  fallback rate: 9/9 (100%)\nreport: app-cases/replay-report.md",
+                        "blood-anything app front-door .",
+                    )
+                    fallback_meter(
+                        mut v,
+                        100,
+                        "9 of 9 cases fall back",
+                        "Every command runs src/original.blood until a unit is wired in.",
+                    )
+                }
+                v.div(class: "tabpanel", role: "tabpanel", hidden: true) { v =>
+                    v.attr("data-bw-panel-group", "apps")
+                    v.attr("data-bw-panel-id", "wire")
+                    term_block(
+                        mut v,
+                        "$ blood-anything app replay .   (after wiring slugify, count and the app name)",
+                        "replay: 9/9 case(s) passed (blood-app front door (Blood 0.0.28))\nreport: app-cases/replay-report.md",
+                        "blood-anything app replay .",
+                    )
+                    fallback_meter(
+                        mut v,
+                        0,
+                        "0 of 9 cases fall back",
+                        "The glue in blood-app/src/units/apptext.blood parses arguments, calls the port functions and prints the output.",
+                    )
+                }
+                v.div(class: "tabpanel", role: "tabpanel", hidden: true) { v =>
+                    v.attr("data-bw-panel-group", "apps")
+                    v.attr("data-bw-panel-id", "lift")
+                    term_block(
+                        mut v,
+                        "$ blood-anything app lift .",
+                        "lift checklist:\n  [ok] glue: 1 unit(s) implemented, no TODO(glue) left\n  [ok] gate: every wired unit passes a strict gate (no waivers)\n  [ok] replay: 9/9 cases pass at 0% fallback\n  [ok] original hidden: `cli.mjs` moved out of the way and put back\n  [ok] pure build: rebuilt blood-app/bin/apptext without the fallback path\nlift passes: apptext is a pure Blood app (audit in blood-app/lift.json)",
+                        "blood-anything app lift .",
+                    )
+                    fallback_meter(
+                        mut v,
+                        0,
+                        "0 of 9 cases fall back",
+                        "cli.mjs was hidden during the final replay of the lifted copy and restored afterwards.",
+                    )
+                }
+            }
+        }
+    }
+}
+
+fn draw_languages(mut v: web.View<()>, u: Urls) {
+    let rows = languages()
+    v.section(class: "band", id: "languages") { v =>
+        v.div(class: "container band__grid") { v =>
+            rail(
+                mut v,
+                "05",
+                "Twelve languages",
+                "One type model, one gate. Every example is recorded, ported and gated at seed 23.",
+                u.guide_languages.clone(),
+                "Read the language notes",
+            )
+            v.div(class: "band__body") { v =>
+                v.div(class: "table-scroll", role: "region", label: "Languages and examples") { v =>
+                    v.attr("tabindex", "0")
+                    v.el("table", class: "lang-table") { v =>
+                        v.el("thead") { v =>
+                            v.el("tr") { v =>
+                                v.el("th") { v => v.text("language") }
+                                v.el("th") { v => v.text("recorder") }
+                                v.el("th") { v => v.text("example") }
+                                v.el("th", class: "num") { v => v.text("cases") }
+                            }
+                        }
+                        v.el("tbody") { v =>
+                            for i in 0..rows.len() {
+                                v.el("tr") { v =>
+                                    v.el("td", class: "lang-table__name") { v =>
+                                        v.text(rows[i].name.clone())
+                                    }
+                                    v.el("td", class: "lang-table__rec") { v =>
+                                        v.text(rows[i].recorder.clone())
+                                    }
+                                    v.el("td") { v =>
+                                        v.link(
+                                            "${u.github_examples}/${rows[i].slug.clone()}",
+                                            class: "row-link",
+                                        ) { v => v.text(rows[i].slug.clone()) }
+                                    }
+                                    v.el("td", class: "num") { v => v.text(rows[i].cases.clone()) }
+                                }
+                            }
+                        }
+                    }
+                }
+                v.p(class: "aside-note") { v =>
+                    v.text("1,958 recorded unit cases across the thirteen unit examples, plus the nine-case apptext CLI shown above.")
+                }
+            }
+        }
+    }
+}
+
+fn draw_benchmarks(mut v: web.View<()>, u: Urls) {
+    let panels = bench_panels()
+    v.section(class: "band", id: "benchmarks") { v =>
+        v.div(class: "container band__grid") { v =>
+            rail(
+                mut v,
+                "06",
+                "Measured, not promised",
+                "Same four workloads, ten languages, median of 3 runs in WSL2 Ubuntu on a Core i5-13450HX. Every language printed the same checksum.",
+                u.github_benchmarks.clone(),
+                "Full results and method",
+            )
+            v.div(class: "band__body") { v =>
+                v.div(class: "tabs", role: "tablist", label: "Benchmark workloads") { v =>
+                    for i in 0..panels.len() {
+                        tab_button(mut v, "bench", panels[i].id.clone(), i == 0u64, panels[i].label.clone())
+                    }
+                }
+                for i in 0..panels.len() {
+                    v.div(class: "tabpanel", role: "tabpanel", hidden: i != 0u64) { v =>
+                        v.attr("data-bw-panel-group", "bench")
+                        v.attr("data-bw-panel-id", panels[i].id.clone())
+                        v.p(class: "chart__caption") { v =>
+                            v.text("${panels[i].label.clone()}: ${panels[i].unit.clone()}. Milliseconds, lower is better.")
+                        }
+                        v.div(class: "chart") { v =>
+                            v.div(class: "bench-row bench-row--head") { v =>
+                                v.span { v => v.text("language") }
+                                v.span { v => v.text("0 to 2.5× Blood") }
+                                v.span(class: "num") { v => v.text("ms") }
+                                v.span(class: "num") { v => v.text("vs Blood") }
+                            }
+                            for r in 0..panels[i].rows.len() {
+                                let row_cls: str = if panels[i].rows[r].blood {
+                                    "bench-row is-blood"
+                                } else if panels[i].rows[r].overflow {
+                                    "bench-row is-overflow"
+                                } else {
+                                    "bench-row"
+                                }
+                                v.div(class: row_cls) { v =>
+                                    v.span(class: "bench-row__name") { v =>
+                                        v.text(panels[i].rows[r].name.clone())
+                                    }
+                                    v.span(class: "bench-row__track") { v =>
+                                        v.span(class: "bench-row__bar") { v =>
+                                            v.attr("style", "width: ${panels[i].rows[r].pct}%")
+                                        }
+                                    }
+                                    v.span(class: "bench-row__ms num") { v =>
+                                        v.text(panels[i].rows[r].ms.clone())
+                                    }
+                                    v.span(class: "bench-row__ratio num") { v =>
+                                        v.text(panels[i].rows[r].ratio.clone())
+                                    }
+                                }
+                            }
+                        }
+                        v.p(class: "aside-note") { v =>
+                            v.text("Rows slower than 2.5× Blood fill the track and keep their measured ratio. Peak RSS sits in the same band too: 1.7 MB for Blood, 1.5 MB for C, 39.2 MB for Java, 58.2 MB for Node.")
+                        }
+                    }
+                }
+                v.div(class: "stats") { v =>
+                    v.div(class: "stat") { v =>
+                        v.span(class: "stat__value") { v => v.text("0.17 s") }
+                        v.span(class: "stat__label") { v => v.text("warm build") }
+                    }
+                    v.div(class: "stat") { v =>
+                        v.span(class: "stat__value") { v => v.text("130 KB") }
+                        v.span(class: "stat__label") { v => v.text("binary") }
+                    }
+                    v.div(class: "stat") { v =>
+                        v.span(class: "stat__value") { v => v.text("1.7 MB") }
+                        v.span(class: "stat__label") { v => v.text("peak RSS") }
+                    }
+                }
+                v.p(class: "aside-note") { v =>
+                    v.text("Blood runs within about 20% of C, Rust and Go on the integer and float loops. C is still faster on integers and strings, and nine times smaller.")
+                }
+            }
+        }
+    }
+}
+
+fn draw_start(mut v: web.View<()>, u: Urls) {
+    let cmd = "git clone https://github.com/piyushdotcomm/blood-anything\ncd blood-anything\ncargo build --release\n./target/release/blood-anything update"
+    v.section(class: "band band--start", id: "start") { v =>
+        v.div(class: "container start") { v =>
+            v.h2(class: "start__title") { v => v.text("Start with one file.") }
+            v.p(class: "start__copy") { v =>
+                v.text("Clone the repo, build the CLI, and point it at a file. Or read the guide and lift a whole CLI to Blood.")
+            }
+            v.div(class: "term term--wide") { v =>
+                v.div(class: "term__bar") { v =>
+                    v.code(class: "term__cmd") { v => v.text("terminal") }
+                    copy_button(mut v, cmd.clone(), "copied")
+                }
+                v.pre(class: "term__body") { v => v.text(cmd.clone()) }
+            }
+            v.div(class: "hero__actions") { v =>
+                v.link(u.guide.clone(), class: "btn btn--primary") { v => v.text("Read the guide") }
+                v.link(u.github.clone(), class: "btn btn--ghost") { v => v.text("Source on GitHub") }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+/// Freestanding zero-import wasm32 island: replays the real textkit gate output.
+Package {
+    name: "gate"
+    src: "."
+    entry: "gate.bw_call"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bw_call"] }
+    deps: [
+        Dep { name: "web", source: .Git { url: "https://github.com/anomalyco/blood-web.git", rev: "d5d25260af615e9b89a0fa253ca4464e964dcb0c", path: "pkg/web" } }
+    ]
+}

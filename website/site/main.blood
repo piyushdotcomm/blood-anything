@@ -1,0 +1,124 @@
+/// Builds the Blood-Anything website into dist/ (Blood 0.0.28 + blood-web).
+/// Run from the website/ folder: `bash scripts/build.sh`.
+namespace site
+
+fn make_head(
+    u: Urls,
+    css_url: str,
+    title: str,
+    desc: str,
+    canonical: str,
+    noindex: bool,
+    jsonld: str,
+) -> web.Head {
+    let head = web.Head {
+        title: title.clone(),
+        description: desc.clone(),
+        canonical: canonical.clone(),
+        viewport: "width=device-width, initial-scale=1, viewport-fit=cover",
+        color_scheme: "dark",
+        theme_color: "#0a0a0a",
+        styles: [css_url.clone()],
+        preload_fonts: [u.font_mono.clone(), u.font_display.clone()],
+        icons: web.Icons { svg: u.favicon.clone() },
+        social: web.Social {
+            card: .LargeImage,
+            site_name: "blood-anything",
+            image: u.og.clone(),
+            image_width: 1200u32,
+            image_height: 630u32,
+            image_alt: "blood-anything: port code to Blood and prove it behaves the same",
+        },
+        noindex: noindex,
+    }
+    if !jsonld.is_empty() {
+        head.more.push(web.Head.Tag {
+            kind: "script",
+            attrs: [("type", "application/ld+json")],
+            body: jsonld.clone(),
+        })
+    }
+    head
+}
+
+fn json_ld(u: Urls) -> str {
+    "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"name\":\"blood-anything\",\"url\":\"${u.home.clone()}\",\"description\":\"Port code to Blood with your coding agent, and prove the port still behaves the same.\"},{\"@type\":\"SoftwareSourceCode\",\"name\":\"blood-anything\",\"codeRepository\":\"${u.github.clone()}\",\"programmingLanguage\":\"Rust\",\"license\":\"https://opensource.org/licenses/MIT\",\"description\":\"Record what source code does, port it to Blood, and gate the port until every recorded case and fresh held-out input matches.\"}]}"
+}
+
+fn llms_text() -> str {
+    "# blood-anything\n\nPort code to Blood with your coding agent, and prove the port still behaves the same.\n\n- Source: https://github.com/piyushdotcomm/blood-anything\n- Guide: https://piyushdotcomm.github.io/blood-anything/guide/\n- Agent skill: https://github.com/piyushdotcomm/blood-anything/blob/main/skills/blood-anything/SKILL.md\n\nRecord behavior, port one unit or a whole CLI to Blood, replay every case, gate on fresh held-out inputs.\n"
+}
+
+fn run_build() -> bool needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let site = web.build.Site.new("dist")
+    site.clean = true
+    site.origin = "https://piyushdotcomm.github.io"
+    site.base_path = "/blood-anything"
+    site.public_dir = "site/public"
+    site.tap_file = "vendor/blood-tap.min.js"
+    site.runtime_file = "vendor/blood-boot.min.js"
+    site.emit_robots = false
+    site.emit_cf_headers = false
+    site.emit_manifest = true
+    site.manifest_path = "build-manifest.json"
+
+    let css_raw = std.sys.Fs.read_text("site/styles.css")?
+    let css_text = web.build.rewrite_css_urls(css_raw, "/fonts/", "/blood-anything/fonts/")
+    let css_url = site.add_asset_bytes("styles.css", std.bytes.of_str(css_text))
+    let wasm_url = site.add_asset("gate.wasm", "islands/gate/gate.wasm")?
+
+    let u = Urls {
+        home: site.url("/"),
+        guide: site.url("/guide/"),
+        guide_units: site.url("/guide/unit-ports/"),
+        guide_apps: site.url("/guide/whole-apps/"),
+        guide_commands: site.url("/guide/commands/"),
+        guide_languages: site.url("/guide/languages/"),
+        font_mono: site.url("/fonts/jetbrains-mono-latin-wght-normal.woff2"),
+        font_display: site.url("/fonts/oswald-latin-wght-normal.woff2"),
+        favicon: site.url("/favicon.svg"),
+        og: site.url("/og.png"),
+        github: "https://github.com/piyushdotcomm/blood-anything",
+        github_examples: "https://github.com/piyushdotcomm/blood-anything/tree/main/examples",
+        github_benchmarks: "https://github.com/piyushdotcomm/blood-anything/blob/main/benchmarks/RESULTS.md",
+    }
+
+    let home_canon = site.canonical("/")
+    let home_head = make_head(
+        u,
+        css_url.clone(),
+        "blood-anything - port code to Blood and prove it behaves the same",
+        "Record what your code does, port it to Blood with a coding agent, and gate the port until every recorded case and fresh held-out input matches. Twelve source languages, exact known-diff waivers and a whole-app front door.",
+        home_canon,
+        false,
+        json_ld(u),
+    )
+    home_head.preload = wasm_url.clone()
+    site.add_page("/", home_head) { v =>
+        draw_home(mut v, u, wasm_url.clone())
+    }
+
+    add_guide_pages(mut site, u, css_url.clone())?
+    add_not_found(mut site, u, css_url.clone())
+    site.add_raw("llms.txt", llms_text())
+
+    let rep = site.build()?
+    std.sys.Stdio.write_out(rep.format_table())?
+    true
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let ok = try { run_build()? } catch {
+            std.sys.IoError { kind, path } => {
+                std.sys.Stdio.eprintln("site build failed: I/O error (${kind}) at ${path}")
+                false
+            }
+            std.Malformed { at } => {
+                std.sys.Stdio.eprintln("site build failed: malformed text at byte ${at}")
+                false
+            }
+        }
+        if ok { 0u8 } else { 1u8 }
+    }
+}

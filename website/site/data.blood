@@ -1,0 +1,246 @@
+/// Static data shown on the site. Every number here comes from the repository:
+/// gate output of examples/textkit, selftest, examples/apptext and benchmarks/RESULTS.md.
+namespace site
+
+struct Urls {
+    home: str
+    guide: str
+    guide_units: str
+    guide_apps: str
+    guide_commands: str
+    guide_languages: str
+    font_mono: str
+    font_display: str
+    favicon: str
+    og: str
+    github: str
+    github_examples: str
+    github_benchmarks: str
+}
+
+struct GuidePage {
+    slug: str
+    file: str
+    route: str
+    title: str
+    nav: str
+    desc: str
+}
+
+struct Fault {
+    id: str
+    tab: str
+    planted: str
+    check: str
+    detail: str
+}
+
+struct BenchRow {
+    name: str
+    ms: str
+    ratio: str
+    pct: i64
+    blood: bool
+    overflow: bool
+}
+
+struct BenchPanel {
+    id: str
+    label: str
+    unit: str
+    rows: Vec<BenchRow>
+}
+
+struct LangRow {
+    name: str
+    recorder: str
+    slug: str
+    cases: str
+}
+
+fn guide_pages() -> Vec<GuidePage> {
+    [
+        GuidePage {
+            slug: "overview",
+            file: "README.md",
+            route: "/guide/",
+            title: "Guide",
+            nav: "overview",
+            desc: "How the record, port, replay and gate loop works, and what each term means.",
+        },
+        GuidePage {
+            slug: "unit-ports",
+            file: "unit-ports.md",
+            route: "/guide/unit-ports/",
+            title: "Unit ports",
+            nav: "unit ports",
+            desc: "Record, diff, waive, gate, fuzz, migrate, report and the trust checks in detail.",
+        },
+        GuidePage {
+            slug: "whole-apps",
+            file: "whole-apps.md",
+            route: "/guide/whole-apps/",
+            title: "Whole apps",
+            nav: "whole apps",
+            desc: "Record a CLI, scaffold a Blood front door, wire units, lift the fallback away and check drift.",
+        },
+        GuidePage {
+            slug: "commands",
+            file: "commands.md",
+            route: "/guide/commands/",
+            title: "Commands",
+            nav: "commands",
+            desc: "Every blood-anything command, option, MCP tool and environment variable.",
+        },
+        GuidePage {
+            slug: "languages",
+            file: "languages.md",
+            route: "/guide/languages/",
+            title: "Languages",
+            nav: "languages",
+            desc: "Type mapping, recorder mechanics and limits for the twelve source languages.",
+        },
+    ]
+}
+
+/// Six of the fourteen planted faults in `blood-anything selftest`.
+fn faults() -> Vec<Fault> {
+    [
+        Fault {
+            id: "stub",
+            tab: "stub port",
+            planted: "one scaffolded TODO(bridge) body is left in port.blood",
+            check: "stubs + cases",
+            detail: "A stub returns the scaffolded default value. The stub counter fails, and every recorded case for that function fails with it.",
+        },
+        Fault {
+            id: "lookup",
+            tab: "lookup table",
+            planted: "double() returns only the recorded answers, with a fallback number",
+            check: "held-out",
+            detail: "The lookup table passes diff because it matches the recording. A fresh input that is not in the table fails held-out.",
+        },
+        Fault {
+            id: "literals",
+            tab: "recorded strings",
+            planted: "slugify() branches on recorded strings written into port.blood",
+            check: "literals",
+            detail: "Recorded strings and numbers spelled out in port.blood are counted when the original never writes them. One or two pass; three or more distinct hits fail.",
+        },
+        Fault {
+            id: "seal",
+            tab: "deleted case",
+            planted: "one line is removed from cases.jsonl after recording",
+            check: "recording",
+            detail: "cases.jsonl is sealed with SHA-256 at record time. Deleting or editing a sealed line fails before replay starts.",
+        },
+        Fault {
+            id: "leaky",
+            tab: "leaky port",
+            planted: "port.blood reads cases.jsonl to look up the answer",
+            check: "purity",
+            detail: "port.blood must not touch std.sys, std.os or std.tasks, and must not name the recording files.",
+        },
+        Fault {
+            id: "source",
+            tab: "edited original",
+            planted: "the unit file is edited after recording",
+            check: "source",
+            detail: "The unit no longer matches the SHA-256 stored at record time, so the cases are stale until record runs again.",
+        },
+    ]
+}
+
+fn languages() -> Vec<LangRow> {
+    [
+        LangRow { name: "TypeScript / JavaScript", recorder: "Node 22+, JSDoc for .js", slug: "textkit", cases: "233" },
+        LangRow { name: "Python", recorder: "python3", slug: "pytextkit", cases: "159" },
+        LangRow { name: "Rust", recorder: "rustc", slug: "rustkit", cases: "159" },
+        LangRow { name: "Java", recorder: "javac + java", slug: "javakit", cases: "153" },
+        LangRow { name: "C", recorder: "gcc or clang", slug: "ckit", cases: "124" },
+        LangRow { name: "Go", recorder: "go build", slug: "gokit", cases: "130" },
+        LangRow { name: "Ruby", recorder: "ruby, YARD tags", slug: "rubykit", cases: "153" },
+        LangRow { name: "PHP", recorder: "php", slug: "phpkit", cases: "147" },
+        LangRow { name: "C#", recorder: "dotnet build", slug: "csharpkit", cases: "153" },
+        LangRow { name: "Kotlin", recorder: "kotlinc + java", slug: "kotlinkit", cases: "153" },
+        LangRow { name: "PowerShell", recorder: "pwsh 7", slug: "pwshkit", cases: "153" },
+        LangRow { name: "Swift", recorder: "swiftc", slug: "swiftkit", cases: "153" },
+        LangRow { name: "vercel/ms", recorder: "TypeScript, real package", slug: "ms", cases: "88" },
+    ]
+}
+
+/// Wall time in milliseconds, median of 3 runs (benchmarks/RESULTS.md).
+/// `pct` maps time onto a 0 to 2.5x Blood track; slower rows fill the track and
+/// carry their measured ratio instead of pretending to fit a linear axis.
+fn bench_panels() -> Vec<BenchPanel> {
+    [
+        BenchPanel {
+            id: "int",
+            label: "int loop",
+            unit: "50M checked i64 iterations",
+            rows: [
+                BenchRow { name: "C", ms: "162.2", ratio: "0.85×", pct: 34, blood: false, overflow: false },
+                BenchRow { name: "Go", ms: "169.9", ratio: "0.89×", pct: 36, blood: false, overflow: false },
+                BenchRow { name: "Rust", ms: "184.4", ratio: "0.97×", pct: 39, blood: false, overflow: false },
+                BenchRow { name: "Blood", ms: "190.9", ratio: "1.00×", pct: 40, blood: true, overflow: false },
+                BenchRow { name: "Java", ms: "195.8", ratio: "1.03×", pct: 41, blood: false, overflow: false },
+                BenchRow { name: "C#", ms: "248.0", ratio: "1.30×", pct: 52, blood: false, overflow: false },
+                BenchRow { name: "PHP", ms: "288.6", ratio: "1.51×", pct: 60, blood: false, overflow: false },
+                BenchRow { name: "Node", ms: "632.8", ratio: "3.31×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Ruby", ms: "1315.2", ratio: "6.89×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Python", ms: "1863.6", ratio: "9.76×", pct: 100, blood: false, overflow: true },
+            ],
+        },
+        BenchPanel {
+            id: "float",
+            label: "float loop",
+            unit: "100M f64 Leibniz terms",
+            rows: [
+                BenchRow { name: "Blood", ms: "94.3", ratio: "1.00×", pct: 40, blood: true, overflow: false },
+                BenchRow { name: "C", ms: "97.3", ratio: "1.03×", pct: 41, blood: false, overflow: false },
+                BenchRow { name: "Rust", ms: "97.5", ratio: "1.03×", pct: 41, blood: false, overflow: false },
+                BenchRow { name: "Go", ms: "103.5", ratio: "1.10×", pct: 44, blood: false, overflow: false },
+                BenchRow { name: "C#", ms: "160.4", ratio: "1.70×", pct: 68, blood: false, overflow: false },
+                BenchRow { name: "Node", ms: "192.7", ratio: "2.04×", pct: 82, blood: false, overflow: false },
+                BenchRow { name: "Java", ms: "506.4", ratio: "5.37×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "PHP", ms: "1920.0", ratio: "20.36×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Ruby", ms: "4016.6", ratio: "42.59×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Python", ms: "5386.6", ratio: "57.12×", pct: 100, blood: false, overflow: true },
+            ],
+        },
+        BenchPanel {
+            id: "string",
+            label: "string scan",
+            unit: "50 passes over 1 MB of ASCII",
+            rows: [
+                BenchRow { name: "C", ms: "15.4", ratio: "0.72×", pct: 29, blood: false, overflow: false },
+                BenchRow { name: "Blood", ms: "21.3", ratio: "1.00×", pct: 40, blood: true, overflow: false },
+                BenchRow { name: "Rust", ms: "23.6", ratio: "1.11×", pct: 44, blood: false, overflow: false },
+                BenchRow { name: "Go", ms: "27.1", ratio: "1.27×", pct: 51, blood: false, overflow: false },
+                BenchRow { name: "Java", ms: "77.8", ratio: "3.65×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "C#", ms: "92.1", ratio: "4.32×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Node", ms: "234.0", ratio: "10.99×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "PHP", ms: "478.4", ratio: "22.46×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Python", ms: "570.8", ratio: "26.80×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Ruby", ms: "1216.1", ratio: "57.09×", pct: 100, blood: false, overflow: true },
+            ],
+        },
+        BenchPanel {
+            id: "hello",
+            label: "hello",
+            unit: "print and exit, start-up included",
+            rows: [
+                BenchRow { name: "C", ms: "5.0", ratio: "0.82×", pct: 33, blood: false, overflow: false },
+                BenchRow { name: "Blood", ms: "6.1", ratio: "1.00×", pct: 40, blood: true, overflow: false },
+                BenchRow { name: "Rust", ms: "7.2", ratio: "1.18×", pct: 47, blood: false, overflow: false },
+                BenchRow { name: "Go", ms: "11.0", ratio: "1.80×", pct: 72, blood: false, overflow: false },
+                BenchRow { name: "PHP", ms: "11.5", ratio: "1.89×", pct: 75, blood: false, overflow: false },
+                BenchRow { name: "Python", ms: "17.8", ratio: "2.92×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Java", ms: "32.9", ratio: "5.39×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Ruby", ms: "44.0", ratio: "7.21×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "C#", ms: "65.7", ratio: "10.77×", pct: 100, blood: false, overflow: true },
+                BenchRow { name: "Node", ms: "92.7", ratio: "15.20×", pct: 100, blood: false, overflow: true },
+            ],
+        },
+    ]
+}

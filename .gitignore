@@ -13,4 +13,10 @@ benchmarks/bin/
 benchmarks/csharp/obj/
 benchmarks/csharp/bin/
 
+# Website build output
+website/dist/
+website/build/
+website/build-manifest.json
+website/islands/*/*.wasm
+
 *.part

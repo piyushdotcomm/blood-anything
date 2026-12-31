@@ -1,0 +1,113 @@
+/// Signature island of the site: replays the real gate output of examples/textkit.
+/// SSR renders the finished board; "run gate" hides the rows and reveals them one
+/// check at a time, then stamps PASS.
+namespace gate
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct Props {}
+
+@derive(Eq, Show, Default, web.Wire)
+pub struct State {
+    pub step: i64 = 11i64
+    pub gen: i64 = 0i64
+    pub running: bool = false
+}
+
+@derive(Copy, Eq, Show)
+pub enum Msg {
+    Run
+    Tick(i64)
+}
+
+pub fn init(move _p: Props) -> State {
+    State { step: 11i64, gen: 0i64, running: false }
+}
+
+pub fn on(mut s: State, move msg: Msg, mut _cmds: web.Cmds<Msg>) {
+    match msg {
+        .Run => {
+            if !s.running {
+                s.gen += 1i64
+                s.step = 0i64
+                s.running = true
+            }
+        }
+        .Tick(g) => {
+            if g == s.gen && s.running {
+                s.step += 1i64
+                if s.step >= 11i64 {
+                    s.step = 11i64
+                    s.running = false
+                }
+            }
+        }
+    }
+}
+
+pub fn listen(s: State, mut sub: web.Subs<Msg>) {
+    if s.running && s.step < 11i64 {
+        sub.after("gate-${s.gen}-${s.step}", std.time.millis(95), .Tick(s.gen))
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let names: Vec<str> = ["source", "recording", "exports", "purity", "literals", "baseline", "stubs", "check", "lint", "cases", "held-out"]
+    let details: Vec<str> = [
+        "src/textkit.ts matches the recording",
+        "233 recorded cases intact",
+        "10/10 bridged functions defined",
+        "no services or recording files",
+        "no recorded values hard-coded",
+        "0 tests, 0 asserts (not decreased)",
+        "every bridged function has a body",
+        "blood check",
+        "ok: 0 lint findings",
+        "recorded behavior replayed",
+        "36/36 fresh inputs matched (seed 23)",
+    ]
+    v.div(class: "gate") { v =>
+        v.div(class: "gate__bar") { v =>
+            v.code(class: "gate__cmd") { v => v.text("$ blood-anything gate --held-out-seed 23") }
+            let run_text: str = if s.running {
+                "running"
+            } else if s.gen > 0i64 {
+                "run again"
+            } else {
+                "run gate"
+            }
+            v.button("run", run_text, .Run, class: "gate__run", disabled: s.running)
+        }
+        v.el("ol", class: "gate__rows") { v =>
+            for i in 0..11u64 {
+                let on = s.step > i.to_i64()
+                let cls: str = if on { "gate__row is-on" } else { "gate__row" }
+                v.el("li", class: cls) { v =>
+                    v.span(class: "gate__mark") { v => v.text("[ok]") }
+                    v.span(class: "gate__name") { v => v.text(names[i].clone()) }
+                    v.span(class: "gate__detail") { v => v.text(details[i].clone()) }
+                }
+            }
+        }
+        v.div(class: "gate__foot") { v =>
+            let result: str = if s.running { "running checks" } else { "gate passes" }
+            v.span(class: "gate__result") { v => v.text(result) }
+            let stamp_cls: str = if s.running {
+                "gate__stamp gate__stamp--run"
+            } else if s.gen > 0i64 {
+                "gate__stamp gate__stamp--live"
+            } else {
+                "gate__stamp"
+            }
+            v.span(class: stamp_cls) { v => v.text("PASS") }
+        }
+    }
+}
+
+pub fn app() -> web.App<State, Msg, Props> {
+    web.App.from("gate", init, draw, on).listen(listen)
+}
+
+@export("bw_call")
+pub fn bw_call(op: u32, h: u64, arg: u32, input: [u8], mut out: [u8]) -> u64 {
+    web.host.dispatch(app(), op, h, arg, input, mut out)
+}

@@ -1,0 +1,119 @@
+/// Guide pages, rendered from the repository's own docs/guide/*.md at build time
+/// with Blood's md package, plus the designed 404 page. Both are Tier 0.
+namespace site
+
+fn guide_href(u: Urls, slug: str) -> str {
+    if slug == "overview" {
+        u.guide.clone()
+    } else if slug == "unit-ports" {
+        u.guide_units.clone()
+    } else if slug == "whole-apps" {
+        u.guide_apps.clone()
+    } else if slug == "commands" {
+        u.guide_commands.clone()
+    } else {
+        u.guide_languages.clone()
+    }
+}
+
+fn rewrite_guide_html(html: str, github: str) -> str {
+    let out = html
+        .replace("href=\"unit-ports.md#", "href=\"../unit-ports/#")
+        .replace("href=\"unit-ports.md\"", "href=\"../unit-ports/\"")
+        .replace("href=\"whole-apps.md#", "href=\"../whole-apps/#")
+        .replace("href=\"whole-apps.md\"", "href=\"../whole-apps/\"")
+        .replace("href=\"commands.md#", "href=\"../commands/#")
+        .replace("href=\"commands.md\"", "href=\"../commands/\"")
+        .replace("href=\"languages.md#", "href=\"../languages/#")
+        .replace("href=\"languages.md\"", "href=\"../languages/\"")
+        .replace("href=\"README.md#", "href=\"../#")
+        .replace("href=\"README.md\"", "href=\"../\"")
+        .replace("href=\"../../README.md\"", "href=\"${github}/blob/main/README.md\"")
+        .replace("<pre>", "<pre tabindex=\"0\">")
+        .replace("<table>", "<div class=\"table-wrap\" tabindex=\"0\"><table>")
+        .replace("</table>", "</table></div>")
+    out
+}
+
+fn draw_guide_shell(mut v: web.View<()>, u: Urls, slug: str, html: str) {
+    let pages = guide_pages()
+    v.link("#main", class: "skip-link") { v => v.text("Skip to content") }
+    site_header(mut v, u)
+    v.main(id: "main", class: "container guide-layout") { v =>
+        v.aside(class: "guide-aside") { v =>
+            v.p(class: "guide-aside__label") { v => v.text("guide") }
+            v.nav(class: "guide-nav", label: "Guide pages") { v =>
+                for i in 0..pages.len() {
+                    let cls: str = if pages[i].slug == slug {
+                        "guide-nav__link is-current"
+                    } else {
+                        "guide-nav__link"
+                    }
+                    v.link(guide_href(u, pages[i].slug.clone()), class: cls) { v =>
+                        v.text(pages[i].nav.clone())
+                    }
+                }
+            }
+            v.div(class: "guide-aside__meta") { v =>
+                v.link(u.home.clone()) { v => v.text("home") }
+                v.link(u.github.clone()) { v => v.text("GitHub") }
+            }
+        }
+        v.el("article", class: "prose") { v =>
+            v.html(web.Html.trusted(html.clone()))
+        }
+    }
+    site_footer(mut v, u)
+}
+
+fn add_guide_pages(mut site: web.build.Site, u: Urls, css_url: str) -> () needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let pages = guide_pages()
+    for i in 0..pages.len() {
+        let path = "../docs/guide/${pages[i].file.clone()}"
+        let raw = std.sys.Fs.read_text(path)?
+        let html = rewrite_guide_html(md.to_html(raw), u.github.clone())
+        let canonical = site.canonical(pages[i].route.clone())
+        let head = make_head(
+            u,
+            css_url.clone(),
+            "${pages[i].title.clone()} - blood-anything",
+            pages[i].desc.clone(),
+            canonical,
+            false,
+            "",
+        )
+        site.add_page(pages[i].route.clone(), head) { v =>
+            draw_guide_shell(mut v, u, pages[i].slug.clone(), html.clone())
+        }
+    }
+    ()
+}
+
+fn add_not_found(mut site: web.build.Site, u: Urls, css_url: str) -> () {
+    let head = make_head(
+        u,
+        css_url.clone(),
+        "Page not found - blood-anything",
+        "That page is not part of the blood-anything site.",
+        "",
+        true,
+        "",
+    )
+    site.add_page("/404.html", head) { v =>
+        v.link("#main", class: "skip-link") { v => v.text("Skip to content") }
+        site_header(mut v, u)
+        v.main(id: "main", class: "container notfound") { v =>
+            v.p(class: "notfound__code") { v => v.text("404") }
+            v.span(class: "stamp stamp--xl") { v => v.text("not recorded") }
+            v.h1(class: "notfound__title") { v => v.text("That case was never recorded.") }
+            v.p(class: "notfound__copy") { v =>
+                v.text("The page you asked for is not in this site. Start from the loop, or read the guide.")
+            }
+            v.div(class: "hero__actions") { v =>
+                v.link(u.home.clone(), class: "btn btn--primary") { v => v.text("Back to the start") }
+                v.link(u.guide.clone(), class: "btn btn--ghost") { v => v.text("Read the guide") }
+            }
+        }
+        site_footer(mut v, u)
+    }
+}
