@@ -1,27 +1,72 @@
 /*
- * Blood-Anything proof instruments.
+ * Blood-Anything site script.
  *
- * Real-time 3D built from procedural geometry with Three.js r169 (vendored in
- * vendor/three.module.min.js, MIT). Three.js is fetched on demand from the URL
- * in data-three-src, so the page reads and the gate exhibit works before it
- * arrives. Every colour comes from the CSS custom properties in styles.css.
+ * Two systems share this file and nothing else is loaded except Three.js:
  *
- * Two families share one renderer and one studio environment:
- *   - the instrument shelf: three objects on a damped turntable that follows
- *     the pointer and returns along the shortest arc; each has a turn button
- *     for touch and keyboard, plus one live part (wound hub, door hinge).
- *   - the closing drop: a gimbal of two precessing steel rings around a
- *     crimson drop; the pointer tilts the rig and a click sets the rings going.
+ *   1. The ink field (raw WebGL, no library). A fixed, half-resolution canvas
+ *      paints a slow domain-warped crimson current behind the whole page. The
+ *      pointer bends it locally, a press sends an expanding ripple, and scroll
+ *      moves the sampled current. It also feeds the hero's --px / --py custom
+ *      properties, which nudge the stamp and the drop. Under reduced motion it
+ *      paints one still frame and stops.
  *
- * With prefers-reduced-motion the objects hold a designed still pose; turn and
- * spin buttons step them by a quarter turn without interpolation. Offscreen
- * canvases stop requesting frames, document.hidden pauses the loop, and the
- * drawing buffer is shared so alternate canvas sizes never reallocate.
+ *   2. The 3D instruments (Three.js r169, vendored in vendor/three.module.min.js,
+ *      MIT, imported on demand from data-three-src). One renderer and one studio
+ *      environment drive the hero's gimbal drop (the full stop of "Prove it")
+ *      and the three objects on the instrument shelf. Every colour comes from
+ *      the CSS custom properties in styles.css.
+ *
+ * Micro-interactions:
+ *   - hero drop: the pointer over the hero tilts the rig; clicking the drop,
+ *     pressing spin, or pressing anywhere else in the hero sets the rings going.
+ *   - shelf instruments: pointer x maps to yaw plus a gentle hover drift, the
+ *     door hinge swings open, the recorder hub winds; turn buttons step a
+ *     quarter turn for touch and keyboard.
+ *
+ * Loading rules: Three.js is fetched only once a 3D canvas comes near the
+ * viewport. Offscreen canvases stop drawing, document.hidden pauses both loops,
+ * the shared drawing buffer never reallocates per canvas, and reduced motion
+ * holds composed still poses while explicit turns apply instantly. If WebGL is
+ * missing the document gets .no-three and CSS emblems hold the layout.
  */
 const root = document.documentElement;
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const canvases = Array.from(document.querySelectorAll("canvas[data-object]"));
 const threeSrc = document.querySelector("[data-three-src]")?.dataset.threeSrc;
+
+/* The ink field is raw WebGL and runs without Three.js, so the atmosphere is
+   alive before the library arrives. Three.js owns only the instruments. */
+const ink = startInkField();
+let dropKicker = null;
+let stampTimer = 0;
+
+// A press on the page (not on a control) sends an ink ripple, and inside the
+// hero it also slams the stamp and sets the drop turning.
+window.addEventListener(
+  "pointerdown",
+  (event) => {
+    if (event.button !== 0) return;
+    const target = event.target;
+    if (
+      target &&
+      target.closest &&
+      target.closest("a, button, input, select, textarea, summary, [role='tab'], .gate, .hero__drop")
+    ) {
+      return;
+    }
+    ink.addWave(event.clientX / Math.max(1, window.innerWidth), 1 - event.clientY / Math.max(1, window.innerHeight));
+    const hero = document.querySelector(".hero");
+    if (hero && target && hero.contains(target)) {
+      hero.classList.remove("is-hit");
+      void hero.offsetWidth;
+      hero.classList.add("is-hit");
+      window.clearTimeout(stampTimer);
+      stampTimer = window.setTimeout(() => hero.classList.remove("is-hit"), 560);
+      if (typeof dropKicker === "function") dropKicker();
+    }
+  },
+  { passive: true }
+);
 
 if (canvases.length > 0 && threeSrc) {
   let started = false;
@@ -49,6 +94,317 @@ if (canvases.length > 0 && threeSrc) {
     );
     canvases.forEach((canvas) => watcher.observe(canvas));
   }
+}
+
+/* --------------------------------------------------------------- ink field */
+
+function startInkField() {
+  const canvas = document.getElementById("ink-field");
+  const idle = { addWave() {} };
+  if (!canvas) return idle;
+
+  let gl = null;
+  try {
+    gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+  } catch (error) {
+    gl = null;
+  }
+  if (!gl) return idle;
+
+  const vertexSource = "attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }";
+  const fragmentSource = `
+    precision highp float;
+
+    uniform vec2 uRes;
+    uniform float uTime;
+    uniform vec2 uPtr;
+    uniform float uPtrAmt;
+    uniform float uScroll;
+    uniform vec4 uWaves[4];
+    uniform vec3 uDeep;
+    uniform vec3 uMid;
+    uniform vec3 uHot;
+
+    float hash(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+        u.y
+      );
+    }
+
+    float fbm(vec2 p) {
+      float value = 0.0;
+      float amp = 0.5;
+      mat2 turn = mat2(0.8, 0.6, -0.6, 0.8);
+      for (int i = 0; i < 4; i++) {
+        value += amp * noise(p);
+        p = turn * p * 2.03 + 11.3;
+        amp *= 0.5;
+      }
+      return value;
+    }
+
+    void main() {
+      float aspect = uRes.x / uRes.y;
+      vec2 uv = gl_FragCoord.xy / uRes;
+      vec2 p = vec2(uv.x * aspect, uv.y);
+      vec2 ptr = vec2(uPtr.x * aspect, uPtr.y);
+      float t = uTime;
+      float drift = t * 0.045;
+
+      // Pointer: a soft vortex nudges the current aside and curls it slightly.
+      vec2 dp = p - ptr;
+      float pd = length(dp);
+      float pull = exp(-pd * pd * 24.0) * uPtrAmt;
+      float ang = pull * 1.5;
+      mat2 swirl = mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
+      vec2 q = swirl * dp * (1.0 - pull * 0.16) + ptr;
+      q *= 1.55;
+
+      // Presses: expanding rings displace and light the ink, then fade.
+      float wave = 0.0;
+      vec2 push = vec2(0.0);
+      for (int i = 0; i < 4; i++) {
+        vec4 w = uWaves[i];
+        float age = w.z;
+        if (age > 0.0 && age < 2.6) {
+          vec2 c = vec2(w.x * aspect, w.y);
+          vec2 d = p - c;
+          float dist = length(d);
+          float band = exp(-pow((dist - age * 0.42) * 15.0, 2.0));
+          float fade = (1.0 - age / 2.6) * w.w;
+          wave += band * fade;
+          push += normalize(d + 1e-5) * band * fade * 0.12;
+        }
+      }
+      q += push * 1.4 + wave * 0.12;
+
+      // Two-scale domain warp for slow, oily blood-in-water folds. Scroll
+      // moves the sampled current so the field never feels frozen to the screen.
+      float sc = uScroll * 0.3;
+      vec2 flow = vec2(0.0, drift + sc * 0.55);
+      vec2 w1 = vec2(fbm(q + flow), fbm(q + vec2(4.7, 1.3) - drift * 0.7 + sc * 0.3));
+      vec2 w2 = q + (w1 - 0.5) * 1.9;
+      float n = fbm(w2 * 1.15 + vec2(drift * 0.55, -drift * 0.3) + sc * 0.4);
+      float fine = fbm(w2 * 2.6 - vec2(drift * 0.4, drift * 0.2));
+      float ridge = smoothstep(0.44, 0.86, n * 0.8 + fine * 0.28);
+      ridge = pow(ridge, 1.35);
+
+      // The mass gathers top right (hero bloom) with a quieter sweep on the left.
+      float bloom = exp(-pow((uv.x - 0.76) * 1.15, 2.0) - pow((uv.y - 0.80) * 1.3, 2.0));
+      float left = exp(-pow((uv.x - 0.10) * 2.2, 2.0) - pow((uv.y - 0.56) * 1.8, 2.0));
+      float focus = 0.25 + 1.12 * bloom + 0.55 * left;
+      float alpha = ridge * focus * 0.62 + wave * (0.10 + 0.38 * bloom);
+
+      float edge =
+        smoothstep(0.0, 0.14, uv.x) *
+        smoothstep(0.0, 0.14, 1.0 - uv.x) *
+        smoothstep(0.0, 0.1, uv.y) *
+        smoothstep(0.0, 0.1, 1.0 - uv.y);
+      alpha = clamp(alpha * edge, 0.0, 0.66);
+
+      vec3 col = mix(uDeep, uMid, smoothstep(0.15, 0.8, ridge + wave * 0.35));
+      col = mix(col, uHot, smoothstep(0.72, 1.05, ridge + wave * 0.55) * 0.55);
+      gl_FragColor = vec4(col, alpha);
+    }
+  `;
+
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+  };
+  const vs = compile(gl.VERTEX_SHADER, vertexSource);
+  const fs = compile(gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vs || !fs) return idle;
+  const program = gl.createProgram();
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return idle;
+  gl.useProgram(program);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(program, "a");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const u = {};
+  for (const name of ["uRes", "uTime", "uPtr", "uPtrAmt", "uScroll", "uWaves", "uDeep", "uMid", "uHot"]) {
+    u[name] = gl.getUniformLocation(program, name);
+  }
+  const tokens = getComputedStyle(root);
+  const channels = (name) => {
+    const hex = tokens.getPropertyValue(name).trim().replace("#", "");
+    const n = parseInt(hex, 16);
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  };
+  gl.uniform3fv(u.uDeep, channels("--red-deep"));
+  gl.uniform3fv(u.uMid, channels("--red"));
+  gl.uniform3fv(u.uHot, channels("--red-bright"));
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  const waves = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, age: 99, power: 0 }));
+  const waveData = new Float32Array(16);
+  for (let i = 0; i < 4; i++) waveData[i * 4 + 2] = 99;
+  let waveIndex = 0;
+
+  const pointer = { x: 0.5, y: 0.56, tx: 0.5, ty: 0.56, amt: 0, amtT: 0 };
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0, hero: document.querySelector(".hero") };
+  const STILL_TIME = 24;
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      pointer.tx = event.clientX / Math.max(1, window.innerWidth);
+      pointer.ty = 1 - event.clientY / Math.max(1, window.innerHeight);
+      pointer.amtT = 1;
+    },
+    { passive: true }
+  );
+  root.addEventListener("pointerleave", () => {
+    pointer.amtT = 0;
+  });
+  window.addEventListener("blur", () => {
+    pointer.amtT = 0;
+  });
+  if (tilt.hero) {
+    tilt.hero.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = tilt.hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        tilt.tx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        tilt.ty = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+      },
+      { passive: true }
+    );
+    tilt.hero.addEventListener("pointerleave", () => {
+      tilt.tx = 0;
+      tilt.ty = 0;
+    });
+  }
+
+  const size = () => {
+    const w = Math.max(320, Math.round(window.innerWidth * 0.5));
+    const h = Math.max(220, Math.round(window.innerHeight * 0.5));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, w, h);
+  };
+
+  let lastPx = 9;
+  let lastPy = 9;
+  const draw = (time) => {
+    gl.uniform2f(u.uRes, canvas.width, canvas.height);
+    gl.uniform1f(u.uTime, time);
+    gl.uniform2f(u.uPtr, pointer.x, pointer.y);
+    gl.uniform1f(u.uPtrAmt, pointer.amt);
+    gl.uniform1f(u.uScroll, window.scrollY / Math.max(1, window.innerHeight));
+    gl.uniform4fv(u.uWaves, waveData);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (tilt.hero) {
+      const px = Math.round(tilt.x * 1000) / 1000;
+      const py = Math.round(tilt.y * 1000) / 1000;
+      if (px !== lastPx || py !== lastPy) {
+        lastPx = px;
+        lastPy = py;
+        tilt.hero.style.setProperty("--px", String(px));
+        tilt.hero.style.setProperty("--py", String(py));
+      }
+    }
+  };
+
+  size();
+  draw(STILL_TIME);
+  canvas.classList.add("is-live");
+  window.addEventListener("resize", () => {
+    size();
+    if (motionQuery.matches) draw(STILL_TIME);
+  });
+
+  if (motionQuery.matches) {
+    return idle;
+  }
+
+  let raf = 0;
+  let prev = 0;
+  let lastPaint = 0;
+  const frame = (now) => {
+    raf = 0;
+    if (document.hidden) return;
+    const dt = Math.min(0.06, prev ? (now - prev) / 1000 : 0.016);
+    prev = now;
+    const k = 1 - Math.exp(-dt * 5.5);
+    pointer.x += (pointer.tx - pointer.x) * k;
+    pointer.y += (pointer.ty - pointer.y) * k;
+    pointer.amt += (pointer.amtT - pointer.amt) * (1 - Math.exp(-dt * 3.2));
+    tilt.x += (tilt.tx - tilt.x) * k;
+    tilt.y += (tilt.ty - tilt.y) * k;
+    for (let i = 0; i < 4; i++) {
+      const w = waves[i];
+      if (w.age < 3) w.age = Math.min(3, w.age + dt);
+      waveData[i * 4] = w.x;
+      waveData[i * 4 + 1] = w.y;
+      waveData[i * 4 + 2] = w.age;
+      waveData[i * 4 + 3] = w.power;
+    }
+    if (now - lastPaint >= 32) {
+      draw(now / 1000);
+      lastPaint = now;
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !raf) {
+      prev = 0;
+      lastPaint = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  });
+  motionQuery.addEventListener?.("change", () => {
+    if (motionQuery.matches) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      draw(STILL_TIME);
+    } else if (!raf) {
+      prev = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  });
+
+  return {
+    addWave(x, y) {
+      if (motionQuery.matches) return;
+      const w = waves[waveIndex++ % 4];
+      w.x = x;
+      w.y = y;
+      w.age = 0.0001;
+      w.power = 1;
+    },
+  };
 }
 
 async function boot(threeSrc) {
@@ -566,14 +922,15 @@ async function boot(threeSrc) {
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
     const cameraZ = 7.5;
     camera.position.set(0, 0.02, cameraZ);
-    const wrapper = canvas.closest(".drop");
+    const wrapper = canvas.closest(".hero__drop") || canvas.parentElement;
     return {
       kind: "drop",
       canvas,
       ctx: canvas.getContext("2d"),
-      stage: canvas.closest(".drop__stage"),
+      stage: wrapper,
       wrapper,
-      button: wrapper?.querySelector("[data-spin]"),
+      zone: canvas.closest(".hero") || wrapper,
+      button: document.querySelector("[data-spin='drop']"),
       scene,
       camera,
       cameraZ,
@@ -736,23 +1093,28 @@ async function boot(threeSrc) {
   }
 
   if (drop) {
-    if (drop.stage) {
-      drop.stage.addEventListener("pointermove", (event) => {
+    // The whole hero is the tilt surface, so moving anywhere over the headline
+    // leans the drop without having to find its small frame first.
+    drop.zone.addEventListener(
+      "pointermove",
+      (event) => {
         if (event.pointerType === "touch") return;
-        const rect = drop.stage.getBoundingClientRect();
+        const rect = drop.zone.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         drop.tx = clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
         drop.ty = clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+      },
+      { passive: true }
+    );
+    for (const type of ["pointerleave", "pointercancel"]) {
+      drop.zone.addEventListener(type, () => {
+        drop.tx = 0;
+        drop.ty = 0;
       });
-      for (const type of ["pointerleave", "pointercancel"]) {
-        drop.stage.addEventListener(type, () => {
-          drop.tx = 0;
-          drop.ty = 0;
-        });
-      }
-      drop.stage.addEventListener("click", () => kickDrop(drop));
     }
+    drop.wrapper.addEventListener("click", () => kickDrop(drop));
     drop.button?.addEventListener("click", () => kickDrop(drop));
+    dropKicker = () => kickDrop(drop);
   }
 
   function kickDrop(state) {

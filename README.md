@@ -186,7 +186,7 @@ Blood runs in the same band as C, Rust and Go on the integer and float loops (wi
 | [`src/`](src/) | The `blood-anything` binary by concern: `unit/` (type model, guards, port generator, gate, record, report, analyze, bench, selftest), `languages/` (12 source plugins), `toolchain/` (installer, runner, dialect probe), `app/` (whole-app record, replay, front door), `mcp.rs` and `main.rs` |
 | [`tests/loop.rs`](tests/loop.rs) | 9 end-to-end tests: unit loops for all twelve languages, `vercel/ms`, `--from-tests`, and the whole-app front door |
 | [`examples/`](examples/README.md) | 14 runnable ports, each with its recording, sealed cases, port and gate state |
-| [`website/`](website/README.md) | The site at [piyushdotcomm.github.io/blood-anything](https://piyushdotcomm.github.io/blood-anything/), generated in Blood with blood-web: a Tier 2 hero gate island, a Three.js instrument shelf and gimbal drop loaded on demand, Tier 1 tabs and copy buttons, Tier 0 guide pages |
+| [`website/`](website/README.md) | The site at [piyushdotcomm.github.io/blood-anything](https://piyushdotcomm.github.io/blood-anything/), generated in Blood with blood-web: a centered stamped hero whose period is a live 3D drop over a WebGL ink field, an instrument shelf, the live gate island inside the proof loop, Tier 1 tabs and copy buttons, Tier 0 guide pages |
 | [`benchmarks/`](benchmarks/) | Sources for ten languages, `run.py`, `RESULTS.md` and `HISTORY.md` |
 | [`docs/guide/`](docs/guide/README.md) | Unit ports, whole apps, command reference and language notes |
 | [`skills/blood-anything/`](skills/blood-anything/SKILL.md) | Instructions an agent loads to run the loop |

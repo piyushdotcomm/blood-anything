@@ -1,7 +1,7 @@
-/* Hallmark · v2.0.0 · shape: proof ledger · genre: modern-minimal · direction: custom (user asked for the official Blood site's dark ink + stamped crimson language)
-   critique: ink ground, bone monospace, Oswald display and one crimson stamp carry a proof-ledger idea; exhibits replay real repo output; three procedural Three.js instruments and a closing gimbal drop use the same ink, steel, brass and crimson tokens; no card grid of icons, stock photo, purple gradient or glass panel.
-   waive: 24b (1-2px optical adjustments beside type and inside terminal blocks; layout rhythm stays on 4px multiples); 58 (974 visible words because the exhibits carry real terminal output, code and three instrument descriptions; marketing prose stays short).
-   direction: text columns stay under 76ch, numbers sit inside their headings, the 3D canvases read as instruments on a shelf, and motion is limited to the stamped highlight, tab underline, bars, gate replay, pointer-turned instruments and the gimbal on demand. */
+/* Hallmark · v2.0.0 · shape: proof ledger · genre: modern-minimal · direction: custom (user asked for the official Blood site's dark ink + stamped crimson language, then a centered poster hero and a living background)
+   critique: the hero is one centered lockup, not a split column: "PORT IT." in bone Oswald over a ragged crimson "PROVE IT" stamp whose full stop is a live 3D gimbal drop; behind the whole page run a slow WebGL ink field, a drafting grid in the hero and a fine grain, with steel, brass and crimson instruments on a shelf below. No stock photo, no glass cards, no purple gradient, no split hero.
+   waive: 24b (1-2px optical adjustments beside type and inside terminal blocks; layout rhythm stays on 4px multiples); 58 (983 visible words because the exhibits carry real terminal output, code and three instrument descriptions; marketing prose stays short).
+   direction: text columns stay under 76ch, numbers sit inside their headings, the 3D canvases read as instruments on a shelf, the hero title is a fixed two-line lockup that cannot wrap (line-height 1 with a -0.14em join between its two lines), and motion is limited to the ink field, stamp press, gimbal drop, tab underlines, bars, gate replay and pointer-turned instruments. */
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -21,6 +21,11 @@
 
 :root {
   --bg: #0a0a0a;
+  --bg-lift: #0f0c0d;
+  --glow-a: #2b0b13;
+  --glow-b: #16090d;
+  --grid: rgba(244, 240, 232, 0.055);
+  --shade-deep: rgba(0, 0, 0, 0.42);
   --panel: #111010;
   --panel-2: #171514;
   --line: #262321;
@@ -72,6 +77,56 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Site atmosphere: static gradient floor, live WebGL ink field (landing page),
+   fine grain over everything. Content sits at z-index 2 above the two base layers. */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 78% -6%, var(--glow-a) 0%, transparent 64%),
+    radial-gradient(42% 40% at 4% 16%, var(--glow-b) 0%, transparent 72%),
+    linear-gradient(180deg, var(--bg-lift) 0%, var(--bg) 42%);
+}
+
+.ink-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1400ms var(--ease);
+}
+
+.ink-field.is-live {
+  opacity: 1;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
 [hidden] {
   display: none !important;
 }
@@ -99,7 +154,7 @@ button {
   position: absolute;
   left: 12px;
   top: -80px;
-  z-index: 60;
+  z-index: 90;
   background: var(--ink);
   color: var(--ink-black);
   padding: 10px 14px;
@@ -230,41 +285,65 @@ button {
 /* Hero */
 
 .hero {
-  padding-top: clamp(12px, 2.4vw, 34px);
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(14px, 2.4vw, 34px);
 }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-  gap: clamp(32px, 5vw, 72px);
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -24px 0 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 44%, var(--ink-black) 12%, transparent 80%);
+  mask-image: radial-gradient(ellipse 76% 72% at 50% 44%, var(--ink-black) 12%, transparent 80%);
+}
+
+.hero__in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-}
-
-.hero__copy {
-  min-width: 0;
+  text-align: center;
 }
 
 .hero__title {
   margin: 0;
+  max-width: 100%;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3.2rem, 7.2vw, 6.6rem);
+  font-size: clamp(3.5rem, 12.4vw, 11.4rem);
   line-height: 1;
   letter-spacing: -0.012em;
   text-transform: uppercase;
   color: var(--ink);
-  overflow-wrap: anywhere;
   min-width: 0;
 }
 
 .hero__line {
   display: block;
   white-space: nowrap;
-  animation: rise 620ms var(--ease) both;
+  animation: rise 680ms var(--ease) both;
 }
 
-.hero__line + .hero__line {
+.hero__line--b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -0.14em;
   animation-delay: 90ms;
+}
+
+.ink-enter {
+  display: inline-block;
+  animation: stamp-in 560ms var(--ease) 260ms both;
 }
 
 .ink-mark {
@@ -272,13 +351,76 @@ button {
   display: inline-block;
   isolation: isolate;
   z-index: 0;
+  padding: 0 0.1em 0.01em 0.07em;
   color: var(--ink-black);
+  transform: rotate(-0.7deg);
+  transform-origin: center;
+}
+
+.ink-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.035em -0.012em 0.02em;
+  z-index: -1;
   background: var(--red);
-  padding: 0 0.085em 0.025em;
   border-radius: var(--radius);
-  transform: rotate(-0.5deg);
-  transform-origin: left center;
-  animation: stamp-in 520ms var(--ease) 240ms both;
+  filter: url(#ink-stamp);
+  transform: translate(calc(var(--px, 0) * 3px), calc(var(--py, 0) * 2px)) rotate(calc(var(--px, 0) * 0.7deg));
+}
+
+.hero.is-hit .ink-mark {
+  animation: stamp-hit 480ms var(--ease) both;
+}
+
+.hero__drop {
+  position: relative;
+  flex: none;
+  width: 1.38em;
+  height: 1.38em;
+  margin-left: 0.05em;
+  margin-block: -0.19em;
+  transform: translate(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -4px));
+}
+
+.hero__drop::before {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--red-bright) 0%, var(--red) 44%, var(--red-deep) 100%);
+  box-shadow: inset -0.06em -0.08em 0.16em var(--shade-deep), 0 0 0.6em var(--red-ghost);
+  transition: opacity 500ms var(--ease);
+}
+
+.hero__drop::after {
+  content: "";
+  position: absolute;
+  inset: 10% 0;
+  border: 0.016em solid var(--line-strong);
+  border-radius: 50%;
+  transform: rotate(-26deg);
+  transition: opacity 500ms var(--ease);
+}
+
+.hero__drop-canvas {
+  position: absolute;
+  inset: -6%;
+  z-index: 1;
+  display: block;
+  width: 112%;
+  height: 112%;
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+  cursor: pointer;
+}
+
+.three-ready .hero__drop-canvas {
+  opacity: 1;
+}
+
+.three-ready .hero__drop::before,
+.three-ready .hero__drop::after {
+  opacity: 0;
 }
 
 @keyframes rise {
@@ -295,27 +437,75 @@ button {
 @keyframes stamp-in {
   from {
     opacity: 0;
-    transform: rotate(-2deg) scale(1.05);
+    transform: rotate(-1.8deg) scale(1.06);
   }
   to {
     opacity: 1;
-    transform: rotate(-0.5deg) scale(1);
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes stamp-hit {
+  0% {
+    transform: rotate(-0.7deg) scale(1);
+  }
+  35% {
+    transform: translateY(0.032em) rotate(-1.8deg) scale(1.028, 0.94);
+  }
+  62% {
+    transform: translateY(-0.006em) rotate(0.1deg) scale(0.992, 1.016);
+  }
+  100% {
+    transform: rotate(-0.7deg) scale(1);
   }
 }
 
 .hero__lede {
-  margin: 22px 0 0;
-  max-width: 42ch;
-  font-size: 17px;
+  margin: clamp(14px, 2vw, 22px) 0 0;
+  max-width: 64ch;
+  font-size: 16.5px;
   line-height: 1.62;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 20px;
+}
+
+.hero__hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 16px 0 0;
+  min-height: 30px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.hero__hint-fine {
+  display: inline;
+}
+
+.hero__hint-coarse {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hero__hint-fine {
+    display: none;
+  }
+
+  .hero__hint-coarse {
+    display: inline;
+  }
 }
 
 .btn {
@@ -376,9 +566,10 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-.tabs--tight {
-  gap: 0 18px;
-  padding-inline: 12px;
+.tabs--center {
+  justify-content: center;
+  gap: 0 22px;
+  border-bottom-color: var(--line);
 }
 
 .tab {
@@ -488,18 +679,68 @@ button {
   overflow-wrap: anywhere;
 }
 
-/* Gate island */
-
-.proof {
-  min-width: 0;
+.install--hero {
+  width: 100%;
+  max-width: 640px;
+  margin: clamp(16px, 2.2vw, 24px) auto 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
 }
 
-.proof__note {
-  margin: 12px 0 0;
-  font-size: 11.5px;
+.install--hero .install__panel {
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.install--hero .install__panel[hidden] {
+  display: none;
+}
+
+/* Live gate exhibit (section 01) */
+
+.live {
+  min-width: 0;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.live__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 14px;
+}
+
+.live__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.live__note {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 12px;
   line-height: 1.55;
   color: var(--ink-3);
 }
+
+.live .gate__row {
+  font-size: 12.8px;
+}
+
+/* Gate island */
 
 .gate {
   background: var(--panel);
@@ -654,10 +895,12 @@ button {
 /* Ledger strip */
 
 .ledger {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px 28px;
-  margin: clamp(40px, 6vw, 76px) 0 0;
+  margin: clamp(22px, 2.8vw, 32px) 0 0;
   padding: 22px 0 24px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -907,7 +1150,7 @@ button {
 
 .instrument__copy {
   margin: 12px 0 16px;
-  max-width: 40ch;
+  max-width: 46ch;
   font-size: 13.2px;
   line-height: 1.65;
   color: var(--ink-2);
@@ -964,7 +1207,7 @@ button {
 
 .rail__copy {
   margin: 18px 0 0;
-  max-width: 38ch;
+  max-width: 46ch;
   font-size: 14px;
   line-height: 1.68;
   color: var(--ink-2);
@@ -1145,6 +1388,7 @@ button {
   align-items: start;
   border: 1px solid var(--line);
   background: var(--panel);
+  color: var(--ink);
   border-radius: var(--radius);
   padding: 22px;
 }
@@ -1399,6 +1643,7 @@ button {
 .stat__value {
   font-family: var(--font-display);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   font-size: clamp(26px, 3vw, 32px);
   line-height: 1;
   text-transform: uppercase;
@@ -1412,101 +1657,43 @@ button {
 
 /* Start band */
 
-.start__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
-  gap: clamp(28px, 5vw, 64px);
-  align-items: center;
-}
-
-.start__body {
+.start {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  min-width: 0;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
 }
 
 .start__title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(44px, 6.8vw, 92px);
+  font-size: clamp(46px, 7.6vw, 104px);
   line-height: 1;
   text-transform: uppercase;
   color: var(--ink);
   overflow-wrap: anywhere;
   min-width: 0;
+  text-wrap: balance;
 }
 
 .start__copy {
   margin: 0;
-  max-width: 56ch;
-  font-size: 15px;
+  max-width: 52ch;
+  font-size: 15.5px;
   line-height: 1.65;
   color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.start .term--wide {
+  margin-top: 4px;
+  text-align: left;
 }
 
 .start .hero__actions {
-  margin-top: 4px;
-}
-
-.start__object {
-  min-width: 0;
-}
-
-.drop {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.drop__stage {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  background: radial-gradient(circle at 50% 48%, var(--red-ghost) 0%, transparent 62%);
-  cursor: pointer;
-}
-
-.drop__stage::before {
-  content: "";
-  position: absolute;
-  inset: 9%;
-  z-index: 0;
-  border: 1px dashed var(--line);
-  border-radius: 50%;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-.drop__canvas {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 600ms var(--ease);
-}
-
-.drop__foot {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding-top: 2px;
-}
-
-.drop__caption {
-  margin: 0;
-  max-width: 32ch;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ink-3);
-}
-
-.drop .turn {
-  flex: none;
+  margin-top: 2px;
 }
 
 /* Footer */
@@ -1625,7 +1812,7 @@ button {
 
 .prose {
   min-width: 0;
-  max-width: 84ch;
+  max-width: 74ch;
   font-size: 14.5px;
   line-height: 1.7;
   color: var(--ink-2);
@@ -1816,9 +2003,8 @@ button {
 /* Responsive */
 
 @media (max-width: 980px) {
-  .hero__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+  .hero {
+    padding-top: 22px;
   }
 
   .band__grid {
@@ -1828,17 +2014,6 @@ button {
 
   .rail__copy {
     max-width: 60ch;
-  }
-
-  .start__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .start__object {
-    width: 100%;
-    max-width: 360px;
-    margin-inline: auto;
   }
 
   .guide-layout {
@@ -1914,17 +2089,41 @@ button {
     font-size: 24px;
   }
 
+  .hero {
+    padding-top: 14px;
+  }
+
   .hero__title {
-    font-size: clamp(2.8rem, 15.5vw, 5.2rem);
+    font-size: clamp(3.3rem, 16.4vw, 4.9rem);
+  }
+
+  .hero__drop {
+    margin-block: -0.19em;
   }
 
   .hero__lede {
-    font-size: 15.5px;
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .hero__hint {
+    margin-top: 12px;
+    font-size: 11px;
   }
 
   .ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 16px;
+    margin-top: 24px;
+  }
+
+  .live {
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+
+  .live .gate__row {
+    font-size: 11.4px;
   }
 
   .tabs {
@@ -2010,10 +2209,23 @@ button {
     transform: none;
   }
 
-  .ink-mark {
+  .ink-enter {
     animation: none;
     opacity: 1;
-    transform: rotate(-0.5deg);
+    transform: none;
+  }
+
+  .ink-mark {
+    animation: none;
+    transform: rotate(-0.7deg);
+  }
+
+  .hero.is-hit .ink-mark {
+    animation: none;
+  }
+
+  .hero__drop {
+    transform: none;
   }
 
   .bench-row__bar {

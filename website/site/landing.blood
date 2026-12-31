@@ -40,6 +40,28 @@ fn ink_filter(mut v: web.View<()>) {
                 v.attr("yChannelSelector", "G")
             }
         }
+        v.el("filter") { v =>
+            v.attr("id", "ink-stamp")
+            v.attr("x", "-8%")
+            v.attr("y", "-18%")
+            v.attr("width", "116%")
+            v.attr("height", "136%")
+            v.attr("color-interpolation-filters", "sRGB")
+            v.el("feTurbulence") { v =>
+                v.attr("type", "fractalNoise")
+                v.attr("baseFrequency", "0.014 0.024")
+                v.attr("numOctaves", "2")
+                v.attr("seed", "13")
+                v.attr("result", "noise")
+            }
+            v.el("feDisplacementMap") { v =>
+                v.attr("in", "SourceGraphic")
+                v.attr("in2", "noise")
+                v.attr("scale", "8")
+                v.attr("xChannelSelector", "R")
+                v.attr("yChannelSelector", "G")
+            }
+        }
     }
 }
 
@@ -147,68 +169,80 @@ fn ledger_strip(mut v: web.View<()>, u: Urls) {
     }
 }
 
-fn hero(mut v: web.View<()>, u: Urls, wasm_url: str) {
-    v.section(class: "hero") { v =>
-        v.div(class: "container hero__grid") { v =>
-            v.div(class: "hero__copy") { v =>
-                v.h1(class: "hero__title") { v =>
-                    v.span(class: "hero__line") { v => v.text("Port it.") }
-                    v.span(class: "hero__line") { v =>
-                        v.span(class: "ink-mark") { v => v.text("Prove it.") }
+fn hero(mut v: web.View<()>, u: Urls, three_url: str) {
+    v.el("section", class: "hero", id: "hero", label: "Blood-Anything") { v =>
+        v.div(class: "container hero__in") { v =>
+            v.h1(class: "hero__title", label: "Port it. Prove it.") { v =>
+                v.span(class: "hero__line hero__line--a") { v => v.text("Port it.") }
+                v.span(class: "hero__line hero__line--b") { v =>
+                    v.span(class: "ink-enter") { v =>
+                        v.span(class: "ink-mark") { v => v.text("Prove it") }
                     }
-                }
-                v.p(class: "hero__lede") { v =>
-                    v.text("Record what your code does. Port it to Blood. Prove it matches.")
-                }
-                v.div(class: "install") { v =>
-                    v.div(class: "tabs tabs--tight", role: "tablist", label: "Set up blood-anything") { v =>
-                        tab_button(mut v, "setup", "agent", true, "agent")
-                        tab_button(mut v, "setup", "terminal", false, "terminal")
-                    }
-                    v.div(class: "install__panel", role: "tabpanel") { v =>
-                        v.attr("data-bw-panel-group", "setup")
-                        v.attr("data-bw-panel-id", "agent")
-                        v.code(class: "install__cmd") { v =>
-                            v.text("Set up Blood-Anything from https://github.com/piyushdotcomm/blood-anything and read its skill.")
+                    v.span(class: "hero__drop") { v =>
+                        v.attr("data-three-src", three_url.clone())
+                        v.el("canvas", class: "hero__drop-canvas", role: "img", label: "The period: a crimson drop held inside two precessing gimbal rings") { v =>
+                            v.attr("data-object", "drop")
                         }
-                        copy_button(
-                            mut v,
-                            "Set up Blood-Anything from https://github.com/piyushdotcomm/blood-anything and read its skill.",
-                            "copied",
-                        )
                     }
-                    v.div(class: "install__panel", role: "tabpanel", hidden: true) { v =>
-                        v.attr("data-bw-panel-group", "setup")
-                        v.attr("data-bw-panel-id", "terminal")
-                        v.code(class: "install__cmd") { v =>
-                            v.text("cargo build --release && ./target/release/blood-anything update")
-                        }
-                        copy_button(
-                            mut v,
-                            "cargo build --release && ./target/release/blood-anything update",
-                            "copied",
-                        )
-                    }
-                }
-                v.div(class: "hero__actions") { v =>
-                    v.link(u.guide.clone(), class: "btn btn--primary") { v => v.text("Read the guide") }
-                    v.link(u.github.clone(), class: "btn btn--ghost") { v => v.text("Source on GitHub") }
                 }
             }
-            v.div(class: "hero__proof") { v =>
-                v.div(class: "proof") { v =>
-                    v.mount(gate.app(), src: wasm_url.clone(), build_id: "1", boot: .Eager)
-                    v.p(class: "proof__note") { v =>
-                        v.text("Live exhibit. Real gate output from examples/textkit; press run gate to replay the checks.")
+            v.p(class: "hero__lede") { v =>
+                v.text("Record what your code does. Port it to Blood. Prove it matches.")
+            }
+            v.div(class: "install install--hero") { v =>
+                v.div(class: "tabs tabs--center", role: "tablist", label: "Set up blood-anything") { v =>
+                    tab_button(mut v, "setup", "agent", true, "agent")
+                    tab_button(mut v, "setup", "terminal", false, "terminal")
+                }
+                v.div(class: "install__panel", role: "tabpanel") { v =>
+                    v.attr("data-bw-panel-group", "setup")
+                    v.attr("data-bw-panel-id", "agent")
+                    v.code(class: "install__cmd") { v =>
+                        v.text("Set up Blood-Anything from https://github.com/piyushdotcomm/blood-anything and read its skill.")
                     }
+                    copy_button(
+                        mut v,
+                        "Set up Blood-Anything from https://github.com/piyushdotcomm/blood-anything and read its skill.",
+                        "copied",
+                    )
+                }
+                v.div(class: "install__panel", role: "tabpanel", hidden: true) { v =>
+                    v.attr("data-bw-panel-group", "setup")
+                    v.attr("data-bw-panel-id", "terminal")
+                    v.code(class: "install__cmd") { v =>
+                        v.text("cargo build --release && ./target/release/blood-anything update")
+                    }
+                    copy_button(
+                        mut v,
+                        "cargo build --release && ./target/release/blood-anything update",
+                        "copied",
+                    )
+                }
+            }
+            v.div(class: "hero__actions") { v =>
+                v.link(u.guide.clone(), class: "btn btn--primary") { v => v.text("Read the guide") }
+                v.link(u.github.clone(), class: "btn btn--ghost") { v => v.text("Source on GitHub") }
+            }
+            v.p(class: "hero__hint") { v =>
+                v.span(class: "hero__hint-fine") { v =>
+                    v.text("Move to tilt the drop. Click the ink to send a ripple.")
+                }
+                v.span(class: "hero__hint-coarse") { v =>
+                    v.text("Tap the ink to ripple, or the drop to spin.")
+                }
+                v.el("button", class: "turn") { v =>
+                    v.attr("type", "button")
+                    v.attr("data-spin", "drop")
+                    v.attr("aria-label", "Spin the drop in the period")
+                    v.text("spin")
                 }
             }
         }
+        ledger_strip(mut v, u)
     }
-    ledger_strip(mut v, u)
 }
 
-fn draw_loop(mut v: web.View<()>, u: Urls) {
+fn draw_loop(mut v: web.View<()>, u: Urls, wasm_url: str) {
     v.section(class: "band", id: "loop") { v =>
         v.div(class: "container band__grid") { v =>
             rail(
@@ -262,6 +296,15 @@ fn draw_loop(mut v: web.View<()>, u: Urls) {
                     "gate",
                     false,
                 )
+                v.div(class: "live") { v =>
+                    v.div(class: "live__head") { v =>
+                        v.h3(class: "live__title") { v => v.text("Run the gate live") }
+                        v.p(class: "live__note") { v =>
+                            v.text("Real output from examples/textkit. Press run gate to replay the eleven checks and stamp the result.")
+                        }
+                    }
+                    v.mount(gate.app(), src: wasm_url.clone(), build_id: "1", boot: .Eager)
+                }
             }
         }
     }
@@ -476,18 +519,21 @@ fn draw_instruments(mut v: web.View<()>, three_url: str) {
 
 fn draw_home(mut v: web.View<()>, u: Urls, wasm_url: str, three_url: str, scene_url: str) {
     ink_filter(mut v)
+    v.el("canvas", class: "ink-field", decorative: true) { v =>
+        v.attr("id", "ink-field")
+    }
     v.link("#main", class: "skip-link") { v => v.text("Skip to content") }
     site_header(mut v, u)
     v.main(id: "main") { v =>
-        hero(mut v, u, wasm_url)
+        hero(mut v, u, three_url.clone())
         draw_instruments(mut v, three_url.clone())
-        draw_loop(mut v, u)
+        draw_loop(mut v, u, wasm_url)
         draw_fault_lab(mut v, u)
         draw_waivers(mut v, u)
         draw_apps(mut v, u)
         draw_languages(mut v, u)
         draw_benchmarks(mut v, u)
-        draw_start(mut v, u, three_url.clone())
+        draw_start(mut v, u)
     }
     site_footer(mut v, u)
     v.el("script") { v =>
